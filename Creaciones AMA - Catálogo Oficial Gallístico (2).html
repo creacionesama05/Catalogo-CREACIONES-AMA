@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREACIONES AMA | Creando ganadores</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel / Playfair Display (serif clásica) + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            display: ['Cinzel', 'Playfair Display', 'serif'],
+          },
+          colors: {
+            ama: {
+              white: '#FFFFFF',
+              ivory: '#FCFBF8',
+              soft: '#F6F3EC',
+              gold: '#C9A255',
+              goldBright: '#D4AF37',
+              goldDark: '#9A742B',
+              goldLight: '#EAD6A6',
+              charcoal: '#1C1C1C',
+              slate: '#5A5A5A',
+              muted: '#7A766E',
+              rooster: '#A83226',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Degradados y bordes dorados fieles al prototipo oficial */
+    .gold-btn {
+      background: linear-gradient(135deg, #C9A255 0%, #D4AF37 50%, #A98236 100%);
+    }
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #B89144 0%, #C59E28 50%, #94702B 100%);
+    }
+    .card-gold-border {
+      border: 1px solid rgba(201, 162, 85, 0.28);
+    }
+    .card-gold-border:hover {
+      border-color: rgba(201, 162, 85, 0.78);
+      box-shadow: 0 12px 28px -8px rgba(201, 162, 85, 0.2);
+    }
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .medallion-float {
+      animation: subtleFloat 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-white text-ama-charcoal font-sans antialiased selection:bg-ama-gold selection:text-white">
+
+  <!-- =========================================================
+       1. BARRA SUPERIOR FIJA (HEADER)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-ama-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <!-- Logotipo oficial con medallón ornamental dorado + gallo -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-12 h-12 drop-shadow-xs" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="hdrMedallionBg" cx="50%" cy="45%" r="52%">
+                <stop offset="0%" stop-color="#E7C983" />
+                <stop offset="70%" stop-color="#D6B162" />
+                <stop offset="100%" stop-color="#C19847" />
+              </radialGradient>
+              <linearGradient id="hdrRoosterNeck" x1="170" y1="150" x2="265" y2="310" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#B94B1C" />
+                <stop offset="50%" stop-color="#D97C28" />
+                <stop offset="100%" stop-color="#9A3B16" />
+              </linearGradient>
+              <clipPath id="hdrInnerClip">
+                <circle cx="200" cy="200" r="136" />
+              </clipPath>
+            </defs>
+            <g stroke="#B68E40" fill="none" transform="translate(200,200)">
+              <g id="hdr-petal">
+                <path d="M-20,-140 C-26,-164 -10,-178 0,-186 C10,-178 26,-164 20,-140" stroke-width="5" fill="#DFC07B" fill-opacity="0.35" />
+              </g>
+              <use href="#hdr-petal" transform="rotate(30)" />
+              <use href="#hdr-petal" transform="rotate(60)" />
+              <use href="#hdr-petal" transform="rotate(90)" />
+              <use href="#hdr-petal" transform="rotate(120)" />
+              <use href="#hdr-petal" transform="rotate(150)" />
+              <use href="#hdr-petal" transform="rotate(180)" />
+              <use href="#hdr-petal" transform="rotate(210)" />
+              <use href="#hdr-petal" transform="rotate(240)" />
+              <use href="#hdr-petal" transform="rotate(270)" />
+              <use href="#hdr-petal" transform="rotate(300)" />
+              <use href="#hdr-petal" transform="rotate(330)" />
+            </g>
+            <circle cx="200" cy="200" r="142" fill="url(#hdrMedallionBg)" stroke="#9B7530" stroke-width="6" />
+            <g clip-path="url(#hdrInnerClip)">
+              <path d="M167 148 C163 136, 171 128, 177 135 C179 124, 189 122, 193 132 C197 121, 208 122, 209 133 C215 125, 224 130, 220 142 C216 150, 202 154, 188 154 C177 154, 170 152, 167 148 Z" fill="#C92A2A" />
+              <path d="M164 176 C162 156, 178 145, 200 148 C222 151, 236 172, 245 215 C254 256, 266 296, 276 338 L156 338 C162 292, 168 232, 164 176 Z" fill="url(#hdrRoosterNeck)" />
+              <path d="M163 163 C165 153, 178 150, 188 155 C195 160, 194 173, 185 178 C176 182, 165 176, 163 163 Z" fill="#D63031" />
+              <path d="M163 175 C154 182, 152 204, 163 213 C173 220, 182 207, 179 191 C177 182, 170 176, 163 175 Z" fill="#C92A2A" />
+              <path d="M164 162 C152 162, 144 167, 141 173 C149 172, 157 171, 164 171 Z" fill="#E8C568" />
+              <circle cx="174" cy="162" r="5" fill="#141414" />
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <span class="font-display text-lg sm:text-xl font-bold tracking-wide text-ama-charcoal block leading-none">
+            CREACIONES <span class="text-ama-goldDark">AMA</span>
+          </span>
+          <span class="text-[11px] sm:text-xs text-ama-slate font-medium tracking-wide block mt-0.5">
+            Creando ganadores
+          </span>
+        </div>
+      </a>
+
+      <!-- Enlaces de navegación -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-ama-slate">
+        <a href="#inicio" class="hover:text-ama-goldDark transition-colors">Inicio</a>
+        <a href="#destacados" class="hover:text-ama-goldDark transition-colors">Más Vendidos</a>
+        <a href="#catalogo" class="hover:text-ama-goldDark transition-colors">Catálogo</a>
+        <a href="#pedidos" class="hover:text-ama-goldDark transition-colors">Pedidos</a>
+        <a href="#contacto" class="hover:text-ama-goldDark transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Botones derechos: Configurar enlaces + Carrito -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          type="button"
+          onclick="toggleConfigModal(true)"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-ama-slate hover:text-ama-charcoal bg-ama-soft hover:bg-ama-goldLight/40 border border-ama-gold/30 transition-colors"
+          title="Configurar WhatsApp y redes sociales"
+        >
+          <i class="fa-solid fa-sliders text-ama-goldDark"></i>
+          <span class="hidden lg:inline">Configurar enlaces</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleCart(true)"
+          class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-ama-charcoal hover:bg-black text-white text-sm font-semibold shadow-sm transition-all active:scale-95"
+          aria-label="Abrir carrito de pedidos"
+        >
+          <i class="fa-solid fa-bag-shopping text-ama-goldBright"></i>
+          <span class="hidden sm:inline">Pedido</span>
+          <span
+            id="cart-badge"
+            class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-ama-goldBright text-ama-charcoal text-xs font-extrabold"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO / PORTADA OFICIAL INSPIRADA EN EL PROTOTIPO
+       ========================================================= -->
+  <section id="inicio" class="relative bg-white overflow-hidden border-b border-ama-gold/25">
+    <!-- Onda curva decorativa dorado-gris en la esquina inferior izquierda -->
+    <div class="pointer-events-none select-none absolute bottom-0 left-0 w-44 sm:w-64 lg:w-80 z-0" aria-hidden="true">
+      <svg viewBox="0 0 320 220" fill="none" class="w-full h-auto block">
+        <defs>
+          <linearGradient id="amaGrayWave" x1="0" y1="60" x2="210" y2="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8A8A8A" />
+            <stop offset="55%" stop-color="#686868" />
+            <stop offset="100%" stop-color="#9A9A9A" />
+          </linearGradient>
+          <linearGradient id="amaGoldRibbon" x1="0" y1="30" x2="255" y2="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#B99142" />
+            <stop offset="35%" stop-color="#F2D785" />
+            <stop offset="70%" stop-color="#C59B43" />
+            <stop offset="100%" stop-color="#E7C66E" />
+          </linearGradient>
+        </defs>
+        <path d="M0 18 C78 108, 185 88, 245 220 L0 220 Z" fill="#4A4A4A" opacity="0.85" />
+        <path d="M0 24 C74 114, 182 94, 242 220 L218 220 C162 114, 66 130, 0 54 Z" fill="url(#amaGoldRibbon)" />
+        <path d="M0 52 C66 128, 162 112, 220 220 L0 220 Z" fill="url(#amaGrayWave)" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Columna Izquierda: Corona barroca dorada + CREACIONES AMA + Lema + Sello + 2 WhatsApp -->
+        <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+          <!-- Ornamento superior de corona / filigrana barroca dorada -->
+          <div class="w-64 sm:w-80 mb-3" aria-hidden="true">
+            <svg viewBox="0 0 360 95" fill="none" class="w-full h-auto">
+              <defs>
+                <linearGradient id="crownGold" x1="20" y1="10" x2="340" y2="85" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#B99142" />
+                  <stop offset="50%" stop-color="#DFBE6F" />
+                  <stop offset="100%" stop-color="#B08738" />
+                </linearGradient>
+              </defs>
+              <path d="M180 6 L186 26 L180 32 L174 26 Z" fill="url(#crownGold)" />
+              <path d="M180 32 C188 32, 195 26, 198 20 C197 29, 190 36, 182 38 L182 54 L178 54 L178 38 C170 36, 163 29, 162 20 C165 26, 172 32, 180 32 Z" fill="url(#crownGold)" />
+              <path d="M176 46 C158 34, 136 38, 134 54 C133 65, 145 71, 152 63 C157 57, 151 50, 145 53 C142 55, 143 60, 147 59 C143 63, 138 59, 140 53 C143 45, 158 45, 174 58" stroke="url(#crownGold)" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M148 66 C128 74, 106 66, 104 52 C102 42, 113 37, 118 44 C122 49, 116 54, 112 51" stroke="url(#crownGold)" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M114 66 C94 76, 70 72, 62 60 C57 53, 64 47, 69 52" stroke="url(#crownGold)" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M184 46 C202 34, 224 38, 226 54 C227 65, 215 71, 208 63 C203 57, 209 50, 215 53 C218 55, 217 60, 213 59 C217 63, 222 59, 220 53 C217 45, 202 45, 186 58" stroke="url(#crownGold)" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M212 66 C232 74, 254 66, 256 52 C258 42, 247 37, 242 44 C238 49, 244 54, 248 51" stroke="url(#crownGold)" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M246 66 C266 76, 290 72, 298 60 C303 53, 296 47, 291 52" stroke="url(#crownGold)" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M36 82 C62 82, 74 75, 82 70 C90 77, 118 81, 168 81" stroke="url(#crownGold)" stroke-width="3" stroke-linecap="round" />
+              <path d="M324 82 C298 82, 286 75, 278 70 C270 77, 242 81, 192 81" stroke="url(#crownGold)" stroke-width="3" stroke-linecap="round" />
+              <polygon points="180,73 188,81 180,89 172,81" fill="url(#crownGold)" />
+            </svg>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-[0.04em] text-ama-charcoal leading-[1.05]">
+            CREACIONES<br />
+            <span class="tracking-[0.06em]">AMA</span>
+          </h1>
+
+          <p class="mt-3 text-lg sm:text-2xl font-medium text-ama-charcoal/85 tracking-wide">
+            Creando ganadores
+          </p>
+
+          <!-- Sello oficial -->
+          <div class="mt-5 inline-flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 px-4 py-2 rounded-2xl bg-ama-soft border border-ama-gold/35">
+            <span class="font-serif text-xs sm:text-sm font-bold tracking-[0.12em] text-ama-charcoal uppercase">
+              GRACIAS POR SU COMPRA
+            </span>
+            <span class="hidden sm:inline text-ama-goldDark">&bull;</span>
+            <span class="font-serif text-xs sm:text-sm font-bold tracking-[0.14em] text-ama-goldDark uppercase">
+              LA MEJOR CALIDAD
+            </span>
+          </div>
+
+          <p class="mt-5 text-sm sm:text-base text-ama-slate max-w-xl leading-relaxed">
+            Catálogo oficial de artículos gallísticos: maleteras navajeras de 1, 2 y 3 cierres, hilo de 250 yardas, redes, huililas, cajas transportadoras y de descanso, tapetes, parches y herrajes.
+          </p>
+
+          <!-- Botones principales de catálogo y ambas líneas de WhatsApp -->
+          <div class="mt-7 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto">
+            <a
+              href="#destacados"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl gold-btn text-ama-charcoal font-bold text-sm shadow-md transition-all active:scale-[0.98]"
+            >
+              <i class="fa-solid fa-fire"></i>
+              <span>Más Vendidos</span>
+            </a>
+
+            <a
+              href="#catalogo"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-ama-soft hover:bg-ama-goldLight/40 text-ama-charcoal border border-ama-gold/40 font-bold text-sm transition-all active:scale-[0.98]"
+            >
+              <i class="fa-solid fa-store text-ama-goldDark"></i>
+              <span>Ver Catálogo</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="openDirectWhatsApp(1)"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-ama-charcoal hover:bg-black text-white font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-[0.98]"
+            >
+              <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+              <span>WA 1: 56 1805 6102</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openDirectWhatsApp(2)"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-ama-charcoal hover:bg-black text-white font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-[0.98]"
+            >
+              <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+              <span>WA 2: 55 8355 5487</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Medallón circular ornamental dorado con el Gallo de Creaciones AMA -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-72 h-72 sm:w-88 sm:h-88 lg:w-[370px] lg:h-[370px] medallion-float flex items-center justify-center">
+            <svg viewBox="0 0 400 400" class="w-full h-full drop-shadow-md" role="img" aria-label="Emblema oficial Creaciones AMA con gallo de combate">
+              <defs>
+                <radialGradient id="medallionBg" cx="50%" cy="45%" r="52%">
+                  <stop offset="0%" stop-color="#E7C983" />
+                  <stop offset="70%" stop-color="#D6B162" />
+                  <stop offset="100%" stop-color="#C19847" />
+                </radialGradient>
+                <linearGradient id="filigreeStroke" x1="30" y1="30" x2="370" y2="370" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#9B7530" />
+                  <stop offset="50%" stop-color="#D6B265" />
+                  <stop offset="100%" stop-color="#8C6726" />
+                </linearGradient>
+                <linearGradient id="roosterNeck" x1="170" y1="150" x2="265" y2="310" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#B94B1C" />
+                  <stop offset="45%" stop-color="#D97C28" />
+                  <stop offset="85%" stop-color="#E4A742" />
+                  <stop offset="100%" stop-color="#9A3B16" />
+                </linearGradient>
+                <path id="creacionesArc" d="M 88,200 A 112,112 0 1,1 312,200" />
+                <clipPath id="innerCircleClip">
+                  <circle cx="200" cy="200" r="136" />
+                </clipPath>
+              </defs>
+
+              <g id="ornamental-ring" stroke="url(#filigreeStroke)" fill="none">
+                <circle cx="200" cy="200" r="168" stroke-width="2" stroke-dasharray="6 4" opacity="0.6" />
+                <g transform="translate(200,200)">
+                  <g id="petal-unit">
+                    <path d="M-18,-142 C-24,-162 -10,-176 0,-182 C10,-176 24,-162 18,-142" stroke-width="2.2" fill="#DFC07B" fill-opacity="0.28" />
+                    <path d="M-10,-148 C-12,-160 -4,-168 0,-172 C4,-168 12,-160 10,-148" stroke-width="1.6" />
+                    <circle cx="0" cy="-186" r="2.5" fill="#B68E40" stroke="none" />
+                  </g>
+                  <use href="#petal-unit" transform="rotate(22.5)" />
+                  <use href="#petal-unit" transform="rotate(45)" />
+                  <use href="#petal-unit" transform="rotate(67.5)" />
+                  <use href="#petal-unit" transform="rotate(90)" />
+                  <use href="#petal-unit" transform="rotate(112.5)" />
+                  <use href="#petal-unit" transform="rotate(135)" />
+                  <use href="#petal-unit" transform="rotate(157.5)" />
+                  <use href="#petal-unit" transform="rotate(180)" />
+                  <use href="#petal-unit" transform="rotate(202.5)" />
+                  <use href="#petal-unit" transform="rotate(225)" />
+                  <use href="#petal-unit" transform="rotate(247.5)" />
+                  <use href="#petal-unit" transform="rotate(270)" />
+                  <use href="#petal-unit" transform="rotate(292.5)" />
+                  <use href="#petal-unit" transform="rotate(315)" />
+                  <use href="#petal-unit" transform="rotate(337.5)" />
+                </g>
+              </g>
+
+              <circle cx="200" cy="200" r="142" fill="url(#medallionBg)" stroke="#9B7530" stroke-width="2.5" />
+              <circle cx="200" cy="200" r="136" fill="none" stroke="#F6E5B8" stroke-width="1.2" opacity="0.7" />
+
+              <text fill="#FBF5E6" font-family="Cinzel, Playfair Display, serif" font-size="22.5" font-weight="700" letter-spacing="3.5">
+                <textPath href="#creacionesArc" startOffset="50%" text-anchor="middle">
+                  CREACIONES AMA
+                </textPath>
+              </text>
+
+              <g clip-path="url(#innerCircleClip)">
+                <ellipse cx="212" cy="255" rx="68" ry="82" fill="#8C6220" opacity="0.22" />
+                <path d="M167 148 C163 136, 171 128, 177 135 C179 124, 189 122, 193 132 C197 121, 208 122, 209 133 C215 125, 224 130, 220 142 C216 150, 202 154, 188 154 C177 154, 170 152, 167 148 Z" fill="#C92A2A" stroke="#8F1919" stroke-width="1.5" />
+                <circle cx="183" cy="138" r="1.4" fill="#E85959" />
+                <circle cx="195" cy="136" r="1.4" fill="#E85959" />
+                <circle cx="206" cy="139" r="1.4" fill="#E85959" />
+                <path d="M164 176 C162 156, 178 145, 200 148 C222 151, 236 172, 245 215 C254 256, 266 296, 276 338 L156 338 C162 292, 168 232, 164 176 Z" fill="url(#roosterNeck)" stroke="#7E2E10" stroke-width="1.5" />
+                <g stroke="#F5C96B" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+                  <path d="M192 172 C202 198, 212 242, 218 332" />
+                  <path d="M202 170 C215 202, 226 248, 236 332" />
+                  <path d="M212 174 C226 208, 240 255, 254 332" />
+                  <path d="M182 184 C190 218, 196 260, 198 332" />
+                  <path d="M174 202 C178 242, 180 282, 178 332" />
+                </g>
+                <g stroke="#7A280E" stroke-width="1.3" stroke-linecap="round" opacity="0.65">
+                  <path d="M197 175 C208 206, 218 250, 227 332" />
+                  <path d="M207 175 C220 210, 234 256, 246 332" />
+                  <path d="M186 190 C194 226, 200 268, 206 332" />
+                </g>
+                <path d="M163 163 C165 153, 178 150, 188 155 C195 160, 194 173, 185 178 C176 182, 165 176, 163 163 Z" fill="#D63031" />
+                <ellipse cx="187" cy="171" rx="4.5" ry="6" fill="#F3D9D6" opacity="0.85" />
+                <path d="M163 175 C154 182, 152 204, 163 213 C173 220, 182 207, 179 191 C177 182, 170 176, 163 175 Z" fill="#C92A2A" stroke="#8F1919" stroke-width="1.4" />
+                <path d="M164 162 C152 162, 144 167, 141 173 C149 172, 157 171, 164 171 Z" fill="#E8C568" stroke="#8A6824" stroke-width="1.2" />
+                <path d="M164 171 C156 171, 149 172, 145 175 C151 177, 158 177, 164 175 Z" fill="#C9A249" stroke="#8A6824" stroke-width="1.1" />
+                <circle cx="174" cy="162" r="4.2" fill="#F29F05" />
+                <circle cx="174" cy="162" r="2.2" fill="#141414" />
+                <circle cx="173" cy="161" r="0.9" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2.5. PRODUCTOS MÁS VENDIDOS Y RECOMENDADOS (#destacados)
+       ========================================================= -->
+  <section id="destacados" class="bg-ama-ivory border-b border-ama-gold/25 py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ama-goldLight/45 text-ama-goldDark text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-award"></i>
+            <span>Selección Estrella &middot; Creando Ganadores</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ama-charcoal">
+            Productos Más Vendidos y Recomendados
+          </h2>
+          <p class="text-sm sm:text-base text-ama-slate mt-1.5 max-w-2xl">
+            Los favoritos de nuestros clientes por su resistencia, acabado artesanal y disponibilidad inmediata para evento o granja.
+          </p>
+        </div>
+
+        <a
+          href="#catalogo"
+          class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-ama-soft text-ama-charcoal border border-ama-gold/35 text-xs sm:text-sm font-bold transition-colors"
+        >
+          <span>Ver los 11 productos</span>
+          <i class="fa-solid fa-arrow-down text-ama-goldDark"></i>
+        </a>
+      </div>
+
+      <!-- Cuadrícula de Productos Destacados -->
+      <div id="featured-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Renderizado dinámico -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. CATÁLOGO INTERACTIVO POR CATEGORÍAS Y ANCLAS DIRECTAS
+       ========================================================= -->
+  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <!-- Anclas directas para compartir enlaces específicos por categoría -->
+    <span id="cat-todos" class="block -mt-20 pt-20 pointer-events-none"></span>
+    <span id="cat-maleteras" class="block -mt-20 pt-20 pointer-events-none"></span>
+    <span id="cat-redes" class="block -mt-20 pt-20 pointer-events-none"></span>
+    <span id="cat-cajas" class="block -mt-20 pt-20 pointer-events-none"></span>
+    <span id="cat-herrajes" class="block -mt-20 pt-20 pointer-events-none"></span>
+
+    <!-- Encabezado de Catálogo + Buscador -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-ama-goldDark">
+          <i class="fa-solid fa-crown"></i>
+          <span>Catálogo Oficial Gallístico</span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ama-charcoal mt-1">
+          Productos Creaciones AMA
+        </h2>
+        <p class="text-sm sm:text-base text-ama-slate mt-1.5">
+          Elige medida, paquete o acabado, agrega tus artículos al carrito y envía tu orden directo por WhatsApp.
+        </p>
+      </div>
+
+      <!-- Buscador en tiempo real -->
+      <div class="relative w-full md:w-80">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ama-muted text-sm"></i>
+        <input
+          type="text"
+          id="search-input"
+          oninput="handleSearch(this.value)"
+          placeholder="Buscar maletera, red, huilila, caja, hilo..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-ama-ivory border border-ama-gold/35 text-sm text-ama-charcoal placeholder:text-ama-muted focus:outline-none focus:border-ama-goldDark focus:ring-2 focus:ring-ama-gold/20"
+        />
+      </div>
+    </div>
+
+    <!-- Barra de Tabs Interactivos + Botón para copiar enlace de la categoría activa -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-4 border-b border-ama-gold/20">
+      <div id="category-tabs" class="flex flex-wrap items-center gap-2">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <button
+        type="button"
+        onclick="copyCategoryLink()"
+        class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ama-soft hover:bg-ama-goldLight/40 text-ama-charcoal border border-ama-gold/30 text-xs font-semibold transition-colors"
+        title="Copiar enlace directo a esta categoría"
+      >
+        <i class="fa-solid fa-link text-ama-goldDark"></i>
+        <span>Copiar link de categoría</span>
+      </button>
+    </div>
+
+    <!-- Cuadrícula de Productos -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Renderizado dinámico -->
+    </div>
+
+    <!-- Estado vacío si no hay resultados -->
+    <div id="empty-state" class="hidden text-center py-14 px-4 bg-ama-ivory rounded-3xl border border-ama-gold/30">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-ama-soft text-ama-goldDark flex items-center justify-center text-2xl mb-3">
+        <i class="fa-solid fa-box-open"></i>
+      </div>
+      <h3 class="font-display text-xl font-bold text-ama-charcoal">Sin coincidencias en el catálogo</h3>
+      <p class="text-sm text-ama-slate mt-1 mb-4">Prueba con otra palabra o vuelve a ver todos los productos disponibles.</p>
+      <button
+        type="button"
+        onclick="resetFilters()"
+        class="px-5 py-2.5 rounded-xl bg-ama-charcoal text-white text-sm font-semibold hover:bg-black transition-colors"
+      >
+        Mostrar todo el catálogo
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       SECCIÓN RESUMEN DE PEDIDO EN PÁGINA (#pedidos)
+       ========================================================= -->
+  <section id="pedidos" class="bg-ama-ivory border-y border-ama-gold/25 py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 card-gold-border shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-left">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ama-goldDark">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Armado Rápido de Pedido</span>
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-ama-charcoal">
+            ¿Listo para confirmar tu compra?
+          </h3>
+          <p class="text-sm text-ama-slate max-w-xl">
+            Revisa tus productos, medidas y acabados seleccionados; elige entrega local, envío o entrega en evento y manda tu orden lista a cualquiera de nuestras 2 líneas de WhatsApp.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
+          <button
+            type="button"
+            onclick="toggleCart(true)"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl gold-btn text-ama-charcoal font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="section-cart-cta">Abrir Mi Pedido (0)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. SECCIÓN DE ENLACES OFICIALES Y CONTACTO RÁPIDO (#contacto)
+       ========================================================= -->
+  <section id="contacto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-ama-goldDark">Canales Directos</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ama-charcoal mt-1">
+          Enlaces Oficiales y Contacto
+        </h2>
+        <p class="text-sm text-ama-slate mt-1">
+          Conecta directo con <strong>Creaciones AMA</strong> en nuestras dos líneas de WhatsApp o comparte la tienda en tus redes.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onclick="toggleConfigModal(true)"
+        class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ama-charcoal hover:bg-black text-white text-xs font-semibold transition-colors"
+      >
+        <i class="fa-solid fa-pen-to-square text-ama-goldBright"></i>
+        <span>Configurar mis enlaces</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Tarjeta 1: WhatsApp Directo (2 líneas activas) -->
+      <div class="bg-white rounded-3xl p-5 card-gold-border flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-[#25D366]/15 text-[#1DA851] flex items-center justify-center text-xl">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-[#25D366]/15 text-[#1DA851] text-[10px] font-bold">2 Líneas Activas</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-ama-charcoal">WhatsApp Directo</h3>
+          <p class="text-xs text-ama-slate leading-relaxed" id="display-wa-number">
+            Línea 1: <strong>56 1805 6102</strong><br />
+            Línea 2: <strong>55 8355 5487</strong>
+          </p>
+        </div>
+        <div class="space-y-2">
+          <button
+            type="button"
+            onclick="openDirectWhatsApp(1)"
+            class="w-full py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+          >
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>WA 1 · 56 1805 6102</span>
+          </button>
+          <button
+            type="button"
+            onclick="openDirectWhatsApp(2)"
+            class="w-full py-2.5 px-3 rounded-xl bg-ama-charcoal hover:bg-black text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+          >
+            <i class="fa-brands fa-whatsapp text-sm text-[#25D366]"></i>
+            <span>WA 2 · 55 8355 5487</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Compartir Catálogo en Línea -->
+      <div class="bg-white rounded-3xl p-5 card-gold-border flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-ama-gold/15 text-ama-goldDark flex items-center justify-center text-xl">
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-ama-charcoal">Catálogo en Línea</h3>
+          <p class="text-xs text-ama-slate leading-relaxed">
+            Copia el link listo para pegar en tus estados de WhatsApp, grupos o mensajes.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="copyCatalogShareLink()"
+          class="w-full py-2.5 px-4 rounded-xl bg-ama-soft hover:bg-ama-goldLight/40 text-ama-charcoal border border-ama-gold/35 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+        >
+          <i class="fa-regular fa-copy text-ama-goldDark"></i>
+          <span>Copiar Enlace de Tienda</span>
+        </button>
+      </div>
+
+      <!-- Tarjeta 3: Instagram (@creacionesama05) & Facebook -->
+      <div class="bg-white rounded-3xl p-5 card-gold-border flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-11 h-11 rounded-2xl bg-ama-charcoal/10 text-ama-charcoal flex items-center justify-center text-xl">
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-ama-goldLight/45 text-ama-goldDark text-[10px] font-bold">@creacionesama05</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-ama-charcoal">Instagram &amp; Facebook</h3>
+          <p class="text-xs text-ama-slate leading-relaxed">
+            Síguenos en <strong>@creacionesama05</strong> para ver trabajos entregados, ganchos grabados, huililas y novedades.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <a
+            id="link-instagram"
+            href="https://www.instagram.com/creacionesama05/"
+            onclick="handleSocialClick(event, 'instagram')"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:opacity-95 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-2xs transition-opacity"
+          >
+            <i class="fa-brands fa-instagram text-sm"></i>
+            <span>@creacionesama05</span>
+          </a>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="toggleQrModal(true)"
+              class="py-2 px-2.5 rounded-xl bg-ama-ivory hover:bg-ama-goldLight/40 text-ama-charcoal border border-ama-gold/35 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <i class="fa-solid fa-qrcode text-ama-goldDark"></i>
+              <span>Ver QR IG</span>
+            </button>
+            <a
+              id="link-facebook"
+              href="#contacto"
+              onclick="handleSocialClick(event, 'facebook')"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-2 px-2.5 rounded-xl bg-ama-soft hover:bg-ama-charcoal hover:text-white text-ama-charcoal font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <i class="fa-brands fa-facebook-f"></i>
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 4: TikTok -->
+      <div class="bg-white rounded-3xl p-5 card-gold-border flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-ama-charcoal/10 text-ama-charcoal flex items-center justify-center text-xl">
+            <i class="fa-brands fa-tiktok"></i>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-ama-charcoal">TikTok Oficial</h3>
+          <p class="text-xs text-ama-slate leading-relaxed">
+            Videos cortos del taller, acabados a mano y preparaciones de Creaciones AMA.
+          </p>
+        </div>
+        <a
+          id="link-tiktok"
+          href="#contacto"
+          onclick="handleSocialClick(event, 'tiktok')"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-2.5 px-4 rounded-xl bg-ama-charcoal hover:bg-black text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+        >
+          <i class="fa-brands fa-tiktok"></i>
+          <span>Visitar TikTok</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. FOOTER ELEGANTE DE CIERRE DE MARCA
+       ========================================================= -->
+  <footer class="bg-white border-t border-ama-gold/30 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center space-y-4">
+      <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center">
+        <svg class="w-16 h-16 drop-shadow-xs" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="ftrMedallionBg" cx="50%" cy="45%" r="52%">
+              <stop offset="0%" stop-color="#E7C983" />
+              <stop offset="70%" stop-color="#D6B162" />
+              <stop offset="100%" stop-color="#C19847" />
+            </radialGradient>
+            <linearGradient id="ftrRoosterNeck" x1="170" y1="150" x2="265" y2="310" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B94B1C" />
+              <stop offset="50%" stop-color="#D97C28" />
+              <stop offset="100%" stop-color="#9A3B16" />
+            </linearGradient>
+            <clipPath id="ftrInnerClip">
+              <circle cx="200" cy="200" r="136" />
+            </clipPath>
+          </defs>
+          <g stroke="#B68E40" fill="none" transform="translate(200,200)">
+            <g id="ftr-petal">
+              <path d="M-20,-140 C-26,-164 -10,-178 0,-186 C10,-178 26,-164 20,-140" stroke-width="4.5" fill="#DFC07B" fill-opacity="0.35" />
+            </g>
+            <use href="#ftr-petal" transform="rotate(30)" />
+            <use href="#ftr-petal" transform="rotate(60)" />
+            <use href="#ftr-petal" transform="rotate(90)" />
+            <use href="#ftr-petal" transform="rotate(120)" />
+            <use href="#ftr-petal" transform="rotate(150)" />
+            <use href="#ftr-petal" transform="rotate(180)" />
+            <use href="#ftr-petal" transform="rotate(210)" />
+            <use href="#ftr-petal" transform="rotate(240)" />
+            <use href="#ftr-petal" transform="rotate(270)" />
+            <use href="#ftr-petal" transform="rotate(300)" />
+            <use href="#ftr-petal" transform="rotate(330)" />
+          </g>
+          <circle cx="200" cy="200" r="142" fill="url(#ftrMedallionBg)" stroke="#9B7530" stroke-width="5" />
+          <g clip-path="url(#ftrInnerClip)">
+            <path d="M167 148 C163 136, 171 128, 177 135 C179 124, 189 122, 193 132 C197 121, 208 122, 209 133 C215 125, 224 130, 220 142 C216 150, 202 154, 188 154 C177 154, 170 152, 167 148 Z" fill="#C92A2A" />
+            <path d="M164 176 C162 156, 178 145, 200 148 C222 151, 236 172, 245 215 C254 256, 266 296, 276 338 L156 338 C162 292, 168 232, 164 176 Z" fill="url(#ftrRoosterNeck)" />
+            <path d="M163 163 C165 153, 178 150, 188 155 C195 160, 194 173, 185 178 C176 182, 165 176, 163 163 Z" fill="#D63031" />
+            <path d="M163 175 C154 182, 152 204, 163 213 C173 220, 182 207, 179 191 C177 182, 170 176, 163 175 Z" fill="#C92A2A" />
+            <path d="M164 162 C152 162, 144 167, 141 173 C149 172, 157 171, 164 171 Z" fill="#E8C568" />
+            <circle cx="174" cy="162" r="5" fill="#141414" />
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <p class="font-display text-xl sm:text-2xl font-bold tracking-wider text-ama-charcoal">
+          CREACIONES AMA &mdash; <span class="font-sans font-medium text-base sm:text-lg text-ama-slate">Creando ganadores</span>
+        </p>
+        <p class="font-serif text-xs sm:text-sm font-bold tracking-[0.14em] text-ama-goldDark uppercase mt-1.5">
+          GRACIAS POR SU COMPRA &middot; LA MEJOR CALIDAD
+        </p>
+        <p class="text-xs text-ama-slate mt-1.5">
+          WhatsApp Atención: <strong>56 1805 6102</strong> &bull; <strong>55 8355 5487</strong>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-ama-slate pt-1">
+        <a href="#inicio" class="hover:text-ama-goldDark">Inicio</a>
+        <span>&bull;</span>
+        <a href="#destacados" class="hover:text-ama-goldDark">Más Vendidos</a>
+        <span>&bull;</span>
+        <a href="#catalogo" class="hover:text-ama-goldDark">Catálogo</a>
+        <span>&bull;</span>
+        <a href="#contacto" class="hover:text-ama-goldDark">Contacto</a>
+        <span>&bull;</span>
+        <button type="button" onclick="toggleConfigModal(true)" class="underline decoration-ama-gold hover:text-ama-charcoal">
+          Configurar enlaces
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       4. CAJÓN LATERAL DE CARRITO Y GENERADOR DE PEDIDO
+       ========================================================= -->
+  <div
+    id="cart-overlay"
+    onclick="toggleCart(false)"
+    class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden transition-opacity"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-ama-gold/30 transform translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="Carrito de pedidos Creaciones AMA"
+  >
+    <!-- Encabezado del cajón -->
+    <div class="px-5 py-4 bg-ama-ivory border-b border-ama-gold/25 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0">
+          <svg class="w-10 h-10" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="drwMedallionBg" cx="50%" cy="45%" r="52%">
+                <stop offset="0%" stop-color="#E7C983" />
+                <stop offset="70%" stop-color="#D6B162" />
+                <stop offset="100%" stop-color="#C19847" />
+              </radialGradient>
+              <clipPath id="drwInnerClip">
+                <circle cx="200" cy="200" r="136" />
+              </clipPath>
+            </defs>
+            <circle cx="200" cy="200" r="158" fill="none" stroke="#B68E40" stroke-width="10" stroke-dasharray="22 14" />
+            <circle cx="200" cy="200" r="142" fill="url(#drwMedallionBg)" stroke="#9B7530" stroke-width="6" />
+            <g clip-path="url(#drwInnerClip)">
+              <path d="M167 148 C163 136, 171 128, 177 135 C179 124, 189 122, 193 132 C197 121, 208 122, 209 133 C215 125, 224 130, 220 142 C216 150, 202 154, 188 154 C177 154, 170 152, 167 148 Z" fill="#C92A2A" />
+              <path d="M164 176 C162 156, 178 145, 200 148 C222 151, 236 172, 245 215 C254 256, 266 296, 276 338 L156 338 C162 292, 168 232, 164 176 Z" fill="#C96422" />
+              <path d="M163 163 C165 153, 178 150, 188 155 C195 160, 194 173, 185 178 C176 182, 165 176, 163 163 Z" fill="#D63031" />
+              <path d="M163 175 C154 182, 152 204, 163 213 C173 220, 182 207, 179 191 C177 182, 170 176, 163 175 Z" fill="#C92A2A" />
+              <path d="M164 162 C152 162, 144 167, 141 173 C149 172, 157 171, 164 171 Z" fill="#E8C568" />
+              <circle cx="174" cy="162" r="5" fill="#141414" />
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-display text-base font-bold text-ama-charcoal leading-tight">CREACIONES AMA</h2>
+          <p class="text-xs text-ama-slate" id="cart-subtitle">0 artículos en tu pedido</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="toggleCart(false)"
+        class="w-9 h-9 rounded-xl hover:bg-ama-soft text-ama-slate hover:text-ama-charcoal flex items-center justify-center transition-colors"
+        aria-label="Cerrar cajón de pedido"
+      >
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Lista de productos agregados -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3 bg-white">
+      <!-- Renderizado dinámico -->
+    </div>
+
+    <!-- Formulario rápido del cliente y botones para ambas líneas de WhatsApp -->
+    <div class="p-5 bg-ama-ivory border-t border-ama-gold/25 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label for="customer-name" class="block text-[11px] font-bold uppercase tracking-wider text-ama-charcoal mb-1">
+            Nombre <span class="text-ama-rooster">*</span>
+          </label>
+          <input
+            type="text"
+            id="customer-name"
+            placeholder="Tu nombre"
+            class="w-full px-3 py-2 rounded-xl bg-white border border-ama-gold/35 text-sm text-ama-charcoal focus:outline-none focus:border-ama-goldDark"
+          />
+        </div>
+
+        <div>
+          <label for="customer-phone" class="block text-[11px] font-bold uppercase tracking-wider text-ama-charcoal mb-1">
+            Teléfono / WhatsApp
+          </label>
+          <input
+            type="tel"
+            id="customer-phone"
+            placeholder="10 dígitos"
+            class="w-full px-3 py-2 rounded-xl bg-white border border-ama-gold/35 text-sm text-ama-charcoal focus:outline-none focus:border-ama-goldDark"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label for="delivery-mode" class="block text-[11px] font-bold uppercase tracking-wider text-ama-charcoal mb-1">
+          Modalidad de entrega <span class="text-ama-rooster">*</span>
+        </label>
+        <select
+          id="delivery-mode"
+          class="w-full px-3 py-2 rounded-xl bg-white border border-ama-gold/35 text-sm text-ama-charcoal focus:outline-none focus:border-ama-goldDark"
+        >
+          <option value="Entrega local en Nicolás Romero">Entrega local en Nicolás Romero</option>
+          <option value="Envío a domicilio / paquetería">Envío a domicilio / paquetería</option>
+          <option value="Recoger en evento">Recoger en evento</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="customer-notes" class="block text-[11px] font-bold uppercase tracking-wider text-ama-charcoal mb-1">
+          Notas o dirección (opcional)
+        </label>
+        <input
+          type="text"
+          id="customer-notes"
+          placeholder="Colonia, medidas, color o detalles..."
+          class="w-full px-3 py-2 rounded-xl bg-white border border-ama-gold/35 text-sm text-ama-charcoal focus:outline-none focus:border-ama-goldDark"
+        />
+      </div>
+
+      <!-- Total -->
+      <div class="pt-1.5 border-t border-ama-gold/25 flex items-center justify-between">
+        <div>
+          <span class="text-xs text-ama-slate block">Total Estimado</span>
+          <span class="text-[10px] text-ama-muted">Precios en pesos mexicanos (MXN)</span>
+        </div>
+        <span id="cart-total" class="font-display text-2xl font-bold text-ama-charcoal">$0.00 MXN</span>
+      </div>
+
+      <!-- Dos botones directos de envío por WhatsApp + Copiar y Vaciar -->
+      <div class="space-y-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="sendOrderWhatsApp(1)"
+            class="py-3 px-3 rounded-2xl bg-[#25D366] hover:bg-[#1FB858] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-[0.99]"
+          >
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span id="btn-wa-1-label">WhatsApp 1 (56 1805 6102)</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="sendOrderWhatsApp(2)"
+            class="py-3 px-3 rounded-2xl bg-ama-charcoal hover:bg-black text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-[0.99]"
+          >
+            <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+            <span id="btn-wa-2-label">WhatsApp 2 (55 8355 5487)</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="copyOrderSummary()"
+            class="py-2.5 px-3 rounded-xl bg-white hover:bg-ama-soft text-ama-charcoal border border-ama-gold/35 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <i class="fa-regular fa-copy text-ama-goldDark"></i>
+            <span>Copiar Resumen</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="clearCart()"
+            class="py-2.5 px-3 rounded-xl bg-white hover:bg-red-50 text-red-700 border border-red-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <i class="fa-regular fa-trash-can"></i>
+            <span>Vaciar Pedido</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MODAL CÓDIGO QR INSTAGRAM (@creacionesama05)
+       ========================================================= -->
+  <div
+    id="qr-modal"
+    onclick="if(event.target === this) toggleQrModal(false)"
+    class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qr-modal-title"
+  >
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-ama-gold/45 shadow-2xl text-center space-y-4">
+      <div class="flex items-center justify-between border-b border-ama-gold/20 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-brands fa-instagram text-lg text-[#DD2A7B]"></i>
+          <h3 id="qr-modal-title" class="font-display text-base font-bold text-ama-charcoal">
+            Instagram Oficial
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="toggleQrModal(false)"
+          class="w-8 h-8 rounded-lg hover:bg-ama-soft text-ama-slate flex items-center justify-center"
+          aria-label="Cerrar modal QR"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="bg-[#0B0B0D] rounded-2xl p-5 text-center space-y-3 border border-ama-gold/30">
+        <div class="w-44 h-44 mx-auto rounded-2xl p-2.5 bg-[#0B0B0D] flex items-center justify-center">
+          <svg viewBox="0 0 140 140" class="w-full h-full" fill="none" aria-label="Código QR Instagram @creacionesama05">
+            <defs>
+              <linearGradient id="igQrGrad" x1="10" y1="130" x2="130" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F77737" />
+                <stop offset="50%" stop-color="#E1306C" />
+                <stop offset="100%" stop-color="#9B30FF" />
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="32" height="32" rx="7" stroke="url(#igQrGrad)" stroke-width="5" />
+            <circle cx="24" cy="24" r="7" fill="url(#igQrGrad)" />
+            <rect x="100" y="8" width="32" height="32" rx="7" stroke="url(#igQrGrad)" stroke-width="5" />
+            <circle cx="116" cy="24" r="7" fill="url(#igQrGrad)" />
+            <rect x="8" y="100" width="32" height="32" rx="7" stroke="url(#igQrGrad)" stroke-width="5" />
+            <circle cx="24" cy="116" r="7" fill="url(#igQrGrad)" />
+            <g fill="url(#igQrGrad)">
+              <circle cx="52" cy="14" r="3" /><circle cx="62" cy="14" r="3" /><circle cx="78" cy="14" r="3" /><circle cx="88" cy="14" r="3" />
+              <circle cx="52" cy="24" r="3" /><circle cx="70" cy="24" r="3" /><circle cx="88" cy="24" r="3" />
+              <circle cx="52" cy="34" r="3" /><circle cx="62" cy="34" r="3" /><circle cx="78" cy="34" r="3" />
+              <circle cx="14" cy="52" r="3" /><circle cx="24" cy="52" r="3" /><circle cx="34" cy="52" r="3" /><circle cx="106" cy="52" r="3" /><circle cx="126" cy="52" r="3" />
+              <circle cx="14" cy="64" r="3" /><circle cx="34" cy="64" r="3" /><circle cx="106" cy="64" r="3" /><circle cx="116" cy="64" r="3" /><circle cx="126" cy="64" r="3" />
+              <circle cx="14" cy="76" r="3" /><circle cx="24" cy="76" r="3" /><circle cx="106" cy="76" r="3" /><circle cx="126" cy="76" r="3" />
+              <circle cx="14" cy="88" r="3" /><circle cx="34" cy="88" r="3" /><circle cx="116" cy="88" r="3" /><circle cx="126" cy="88" r="3" />
+              <circle cx="52" cy="106" r="3" /><circle cx="70" cy="106" r="3" /><circle cx="88" cy="106" r="3" /><circle cx="106" cy="106" r="3" /><circle cx="126" cy="106" r="3" />
+              <circle cx="52" cy="116" r="3" /><circle cx="62" cy="116" r="3" /><circle cx="78" cy="116" r="3" /><circle cx="98" cy="116" r="3" /><circle cx="116" cy="116" r="3" />
+              <circle cx="52" cy="126" r="3" /><circle cx="70" cy="126" r="3" /><circle cx="88" cy="126" r="3" /><circle cx="106" cy="126" r="3" /><circle cx="126" cy="126" r="3" />
+            </g>
+            <rect x="50" y="50" width="40" height="40" rx="11" stroke="url(#igQrGrad)" stroke-width="4.5" fill="#0B0B0D" />
+            <circle cx="70" cy="70" r="9.5" stroke="url(#igQrGrad)" stroke-width="4" />
+            <circle cx="81.5" cy="58.5" r="2.5" fill="url(#igQrGrad)" />
+          </svg>
+        </div>
+        <p class="font-display text-sm font-bold tracking-wider bg-gradient-to-r from-[#F77737] via-[#E1306C] to-[#9B30FF] bg-clip-text text-transparent">
+          DE @CREACIONESAMA05
+        </p>
+      </div>
+
+      <p class="text-xs text-ama-slate">
+        Abre directo nuestro perfil oficial de Instagram para ver fotos reales de envíos, ganchos y equipamiento.
+      </p>
+
+      <a
+        href="https://www.instagram.com/creacionesama05/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm"
+      >
+        <i class="fa-brands fa-instagram text-base"></i>
+        <span>Abrir @creacionesama05</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL CONFIGURADOR DE ENLACES (2 WHATSAPP Y REDES)
+       ========================================================= -->
+  <div
+    id="config-modal"
+    onclick="if(event.target === this) toggleConfigModal(false)"
+    class="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="config-modal-title"
+  >
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border border-ama-gold/40 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-ama-gold/20 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-ama-soft text-ama-goldDark flex items-center justify-center">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <h3 id="config-modal-title" class="font-display text-lg font-bold text-ama-charcoal">
+              Configurar Enlaces AMA
+            </h3>
+            <p class="text-xs text-ama-slate">Líneas de WhatsApp y redes oficiales</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="toggleConfigModal(false)"
+          class="w-8 h-8 rounded-lg hover:bg-ama-soft text-ama-slate flex items-center justify-center"
+          aria-label="Cerrar configuración"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveConfigForm(event)" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="cfg-whatsapp-1" class="block text-xs font-bold text-ama-charcoal mb-1">
+              WhatsApp 1 (52 + 10 dígitos)
+            </label>
+            <input
+              type="text"
+              id="cfg-whatsapp-1"
+              placeholder="525618056102"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-ama-ivory border border-ama-gold/35 text-sm text-ama-charcoal focus:outline-none focus:border-ama-goldDark"
+            />
+          </div>
+
+          <div>
+            <label for="cfg-whatsapp-2" class="block text-xs font-bold text-ama-charcoal mb-1">
+              WhatsApp 2 (52 + 10 dígitos)
+            </label>
+            <input
+              type="text"
+              id="cfg-whatsapp-2"
+              placeholder="525583555487"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-ama-ivory border border-ama-gold/35 text-sm text-ama-charcoal focus:outline-none focus:border-ama-goldDark"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="cfg-facebook" class="block text-xs font-bold text-ama-charcoal mb-1">
+            Enlace de Facebook (URL completa)
+          </label>
+          <input
+            type="url"
+            id="cfg-facebook"
+            placeholder="https://facebook.com/creacionesama"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-ama-ivory border border-ama-gold/35 text-sm text-ama-charcoal focus:outline-none focus:border-ama-goldDark"
+          />
+        </div>
+
+        <div>
+          <label for="cfg-instagram" class="block text-xs font-bold text-ama-charcoal mb-1">
+            Enlace de Instagram (URL completa)
+          </label>
+          <input
+            type="url"
+            id="cfg-instagram"
+            placeholder="https://www.instagram.com/creacionesama05/"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-ama-ivory border border-ama-gold/35 text-sm text-ama-charcoal focus:outline-none focus:border-ama-goldDark"
+          />
+        </div>
+
+        <div>
+          <label for="cfg-tiktok" class="block text-xs font-bold text-ama-charcoal mb-1">
+            Enlace de TikTok (URL completa)
+          </label>
+          <input
+            type="url"
+            id="cfg-tiktok"
+            placeholder="https://tiktok.com/@creacionesama"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-ama-ivory border border-ama-gold/35 text-sm text-ama-charcoal focus:outline-none focus:border-ama-goldDark"
+          />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            onclick="toggleConfigModal(false)"
+            class="px-4 py-2.5 rounded-xl bg-ama-soft text-ama-charcoal text-xs font-semibold hover:bg-ama-goldLight/40"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl gold-btn text-ama-charcoal text-xs font-bold shadow-xs"
+          >
+            Guardar Enlaces
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificación flotante (Toast) -->
+  <div
+    id="toast-container"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"
+  ></div>
+
+  <!-- =========================================================
+       JAVASCRIPT COMPLETO (CATÁLOGO, DESTACADOS, CARRITO, 2 WHATSAPP)
+       ========================================================= -->
+  <script>
+    /**
+     * CONFIGURACIÓN OFICIAL DE ENLACES Y DOS NÚMEROS DE WHATSAPP
+     */
+    const DEFAULT_CONFIG = {
+      brandName: 'CREACIONES AMA',
+      slogan: 'Creando ganadores',
+      seal: 'GRACIAS POR SU COMPRA · LA MEJOR CALIDAD',
+      whatsappNumber1: '525618056102', // 56 1805 6102
+      whatsappNumber2: '525583555487', // 55 8355 5487
+      facebookUrl: '',
+      instagramUrl: 'https://www.instagram.com/creacionesama05/',
+      tiktokUrl: ''
+    };
+
+    let CONFIG = { ...DEFAULT_CONFIG };
+    try {
+      const savedConfig = localStorage.getItem('creaciones_ama_config_v3');
+      if (savedConfig) {
+        CONFIG = { ...DEFAULT_CONFIG, ...JSON.parse(savedConfig) };
+      }
+      if (!CONFIG.whatsappNumber1) CONFIG.whatsappNumber1 = DEFAULT_CONFIG.whatsappNumber1;
+      if (!CONFIG.whatsappNumber2) CONFIG.whatsappNumber2 = DEFAULT_CONFIG.whatsappNumber2;
+      if (!CONFIG.instagramUrl) CONFIG.instagramUrl = DEFAULT_CONFIG.instagramUrl;
+    } catch (e) {
+      CONFIG = { ...DEFAULT_CONFIG };
+    }
+
+    function formatPhoneDisplay(raw) {
+      const digits = (raw || '').replace(/\D/g, '');
+      const local10 = digits.length >= 10 ? digits.slice(-10) : digits;
+      if (local10.length === 10) {
+        return `${local10.slice(0, 2)} ${local10.slice(2, 6)} ${local10.slice(6)}`;
+      }
+      return digits;
+    }
+
+    /**
+     * CATEGORÍAS Y CATÁLOGO OFICIAL DE PRODUCTOS CREACIONES AMA (11 PRODUCTOS)
+     */
+    const CATEGORIES = [
+      { id: 'Todos', label: 'Todos (11)', anchor: 'cat-todos', icon: 'fa-border-all' },
+      { id: 'Maleteras e Hilo', label: 'Maleteras e Hilo', anchor: 'cat-maleteras', icon: 'fa-briefcase' },
+      { id: 'Redes y Huililas', label: 'Redes y Huililas', anchor: 'cat-redes', icon: 'fa-table-cells' },
+      { id: 'Cajas y Tapetes', label: 'Cajas y Tapetes', anchor: 'cat-cajas', icon: 'fa-box-open' },
+      { id: 'Herrajes y Accesorios', label: 'Herrajes y Accesorios', anchor: 'cat-herrajes', icon: 'fa-crown' }
+    ];
+
+    const MALETERA_FINISHES = [
+      {
+        id: 'azul-liso',
+        label: 'Azul marino lisa',
+        shortLabel: 'Azul lisa',
+        swatchBg: '#274375',
+        swatchPattern: 'none',
+        borderCol: '#182A4A',
+        bodyFill: '#274375',
+        grainColor: '#1E355E',
+        stitchColor: '#152542',
+        zipperMetal: '#E5E7EB'
+      },
+      {
+        id: 'serpiente',
+        label: 'Textura serpiente blanco/negro',
+        shortLabel: 'Serpiente',
+        swatchBg: '#D8DCE0',
+        swatchPattern: 'snake',
+        borderCol: '#262626',
+        bodyFill: '#D4D7DB',
+        grainColor: '#3B3F45',
+        stitchColor: '#4B5563',
+        zipperMetal: '#4B5563'
+      },
+      {
+        id: 'negro-granulado',
+        label: 'Negra granulada',
+        shortLabel: 'Negra granulada',
+        swatchBg: '#23272E',
+        swatchPattern: 'pebble',
+        borderCol: '#111317',
+        bodyFill: '#262B33',
+        grainColor: '#434B57',
+        stitchColor: '#D1D5DB',
+        zipperMetal: '#9CA3AF'
+      },
+      {
+        id: 'cocodrilo-cafe',
+        label: 'Café textura cocodrilo',
+        shortLabel: 'Cocodrilo café',
+        swatchBg: '#7A4928',
+        swatchPattern: 'croc',
+        borderCol: '#4A2B16',
+        bodyFill: '#85502C',
+        grainColor: '#4E2C15',
+        stitchColor: '#E5D3B3',
+        zipperMetal: '#E5E7EB'
+      }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'maletera-navajera',
+        name: 'Maletera Navajera',
+        category: 'Maleteras e Hilo',
+        badge: '1, 2 y 3 cierres',
+        featured: true,
+        featuredTag: 'Top Ventas',
+        description: 'Confección reforzada con cierres metálicos de uso rudo, ribete perimetral y asa de mano. Elige capacidad de cierres y acabado.',
+        svgType: 'maletera',
+        variants: [
+          { id: 'basica-1-cierre', label: 'Básica 1 cierre', price: 650, unit: 'pieza', zippers: 1 },
+          { id: '2-cierres', label: '2 cierres', price: 800, unit: 'pieza', zippers: 2 },
+          { id: '3-cierres', label: '3 cierres', price: 1000, unit: 'pieza', zippers: 3 }
+        ],
+        finishes: MALETERA_FINISHES
+      },
+      {
+        id: 'hilo-250-yardas',
+        name: 'Hilo 250 Yardas',
+        category: 'Maleteras e Hilo',
+        badge: '250 Yards · USA',
+        featured: true,
+        featuredTag: 'Recomendado',
+        description: 'Carrete de hilo profesional de 250 yardas de alta resistencia y encerado uniforme (etiqueta bandera EUA).',
+        svgType: 'hilo',
+        variants: [
+          { id: 'carrete-250y', label: 'Carrete 250 yardas', price: 350, unit: 'carrete' }
+        ]
+      },
+      {
+        id: 'redes-gallisticas',
+        name: 'Redes',
+        category: 'Redes y Huililas',
+        badge: 'Chica · Mediana · Grande',
+        featured: false,
+        description: 'Red tejida resistente y ligera para protección y resguardo seguro. Selecciona la medida que necesitas.',
+        svgType: 'red',
+        variants: [
+          { id: 'chica', label: 'Medida Chica', price: 550, unit: 'pieza' },
+          { id: 'mediana', label: 'Medida Mediana', price: 650, unit: 'pieza' },
+          { id: 'grande', label: 'Medida Grande', price: 800, unit: 'pieza' }
+        ]
+      },
+      {
+        id: 'huililas',
+        name: 'Huililas',
+        category: 'Redes y Huililas',
+        badge: 'Madera Barnizada · 4, 6 y 8',
+        featured: true,
+        featuredTag: 'Más Pedido',
+        description: 'Huilila plegable tipo acordeón en madera barnizada color miel con columnas ventiladas de orificios y asa superior negra.',
+        svgType: 'huilila',
+        variants: [
+          { id: 'de-4', label: 'De 4 espacios', price: 1100, unit: 'pieza', cols: 4 },
+          { id: 'de-6', label: 'De 6 espacios', price: 1600, unit: 'pieza', cols: 6 },
+          { id: 'de-8', label: 'De 8 espacios', price: 2000, unit: 'pieza', cols: 8 }
+        ]
+      },
+      {
+        id: 'caja-transportadora',
+        name: 'Caja Transportadora',
+        category: 'Cajas y Tapetes',
+        badge: 'Individual o Paquete × 5',
+        featured: false,
+        description: 'Caja ventilada y resistente para traslado seguro. Disponible por pieza individual o paquete ahorro de 5 piezas ($50 c/u).',
+        svgType: 'cajaTransportadora',
+        variants: [
+          { id: 'individual', label: 'Individual (1 pieza)', price: 60, unit: 'pieza' },
+          { id: 'paquete-5', label: 'Paquete 5 piezas ($50 c/u)', price: 250, unit: 'paquete de 5' }
+        ]
+      },
+      {
+        id: 'caja-descanso',
+        name: 'Caja de Descanso',
+        category: 'Cajas y Tapetes',
+        badge: 'Individual o Paquete × 5',
+        featured: false,
+        description: 'Caja amplia y ventilada ideal para reposo previo o posterior al evento. Compra individual o paquete de 5 piezas ($120 c/u).',
+        svgType: 'cajaDescanso',
+        variants: [
+          { id: 'individual', label: 'Individual (1 pieza)', price: 135, unit: 'pieza' },
+          { id: 'paquete-5', label: 'Paquete 5 piezas ($120 c/u)', price: 600, unit: 'paquete de 5' }
+        ]
+      },
+      {
+        id: 'tapete',
+        name: 'Tapete',
+        category: 'Cajas y Tapetes',
+        badge: 'Individual o Paquete × 5',
+        featured: true,
+        featuredTag: 'Paquete Ahorro',
+        description: 'Tapete acolchado de buen agarre y durabilidad para trabajo o descanso. Disponible por pieza o paquete de 5 piezas ($120 c/u).',
+        svgType: 'tapete',
+        variants: [
+          { id: 'individual', label: 'Individual (1 pieza)', price: 150, unit: 'pieza' },
+          { id: 'paquete-5', label: 'Paquete 5 piezas ($120 c/u)', price: 600, unit: 'paquete de 5' }
+        ]
+      },
+      {
+        id: 'calza-trabajo',
+        name: 'Calza de Trabajo',
+        category: 'Herrajes y Accesorios',
+        badge: 'Por Docena',
+        featured: false,
+        description: 'Calzas de trabajo con correa negra ajustable, argolla y enganche seguro para entrenamiento y descanso en percha. Venta por docena.',
+        svgType: 'calza',
+        variants: [
+          { id: 'docena', label: 'Docena (12 piezas)', price: 350, unit: 'docena' }
+        ]
+      },
+      {
+        id: 'ganchos',
+        name: 'Ganchos',
+        category: 'Herrajes y Accesorios',
+        badge: 'De Calza y De Pata',
+        featured: false,
+        description: 'Varilla metálica galvanizada con punta curva. Elige Gancho de calza (mango grabado Creaciones AMA) o Gancho de pata (punta roja).',
+        svgType: 'ganchos',
+        variants: [
+          { id: 'gancho-calza', label: 'Gancho de calza', price: 150, unit: 'pieza' },
+          { id: 'gancho-pata', label: 'Gancho de pata', price: 160, unit: 'pieza' }
+        ]
+      },
+      {
+        id: 'manga-descrestadora',
+        name: 'Manga Descrestadora',
+        category: 'Herrajes y Accesorios',
+        badge: 'Lona Roja · Sello AMA',
+        featured: false,
+        description: 'Manga cónica en lona roja reforzada con costura negra perimetral, cinta roja de agarre y etiqueta cosida Creaciones AMA.',
+        svgType: 'manga',
+        variants: [
+          { id: 'pieza', label: 'Pieza estándar', price: 250, unit: 'pieza' }
+        ]
+      },
+      {
+        id: 'parche-rollo',
+        name: 'Parche 3.5 m × 30 m',
+        category: 'Herrajes y Accesorios',
+        badge: 'Rollo 3.5m × 30m',
+        featured: false,
+        description: 'Rollo de parche de excelente adhesión y rendimiento profesional en presentación de 3.5 metros por 30 metros.',
+        svgType: 'parche',
+        variants: [
+          { id: 'rollo-35x30', label: 'Rollo 3.5 m × 30 m', price: 800, unit: 'rollo' }
+        ]
+      }
+    ];
+
+    // Estado de interfaz y carrito
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let cardQuantities = {};
+    let selectedVariants = {};
+    let selectedFinishes = {};
+    let cart = [];
+
+    PRODUCTS.forEach(p => {
+      cardQuantities[p.id] = 1;
+      selectedVariants[p.id] = p.variants[0].id;
+      if (p.finishes && p.finishes.length > 0) {
+        selectedFinishes[p.id] = p.finishes[0].id;
+      }
+    });
+
+    try {
+      const savedCart = localStorage.getItem('creaciones_ama_cart_v3');
+      if (savedCart) cart = JSON.parse(savedCart);
+    } catch (e) {
+      cart = [];
+    }
+
+    function formatMXN(value) {
+      return new Intl.NumberFormat('es-MX', {
+        style: 'currency',
+        currency: 'MXN',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      }).format(value);
+    }
+
+    // Ilustración dinámica de la Maletera Navajera según cierres y acabado
+    function getMaleteraSVG(zippers = 1, finishId = 'azul-liso') {
+      const fin = MALETERA_FINISHES.find(f => f.id === finishId) || MALETERA_FINISHES[0];
+
+      let patternOverlay = '';
+      if (fin.swatchPattern === 'snake') {
+        patternOverlay = `
+          <g stroke="${fin.grainColor}" stroke-width="1.4" fill="none" opacity="0.55">
+            <polygon points="34,26 44,20 54,26 44,32" />
+            <polygon points="54,26 64,20 74,26 64,32" />
+            <polygon points="74,26 84,20 94,26 84,32" />
+            <polygon points="94,26 104,20 114,26 104,32" />
+            <polygon points="44,38 54,32 64,38 54,44" />
+            <polygon points="64,38 74,32 84,38 74,44" />
+            <polygon points="84,38 94,32 104,38 94,44" />
+            <polygon points="34,50 44,44 54,50 44,56" />
+            <polygon points="54,50 64,44 74,50 64,56" />
+            <polygon points="74,50 84,44 94,50 84,56" />
+            <polygon points="94,50 104,44 114,50 104,56" />
+            <polygon points="44,62 54,56 64,62 54,68" />
+            <polygon points="64,62 74,56 84,62 74,68" />
+            <polygon points="84,62 94,56 104,62 94,68" />
+          </g>`;
+      } else if (fin.swatchPattern === 'pebble') {
+        patternOverlay = `
+          <g fill="${fin.grainColor}" opacity="0.55">
+            <circle cx="38" cy="28" r="1.2" /><circle cx="48" cy="26" r="1.2" /><circle cx="58" cy="29" r="1.2" /><circle cx="68" cy="26" r="1.2" /><circle cx="78" cy="29" r="1.2" /><circle cx="88" cy="26" r="1.2" /><circle cx="98" cy="28" r="1.2" /><circle cx="108" cy="26" r="1.2" />
+            <circle cx="42" cy="40" r="1.2" /><circle cx="52" cy="42" r="1.2" /><circle cx="62" cy="39" r="1.2" /><circle cx="72" cy="42" r="1.2" /><circle cx="82" cy="39" r="1.2" /><circle cx="92" cy="42" r="1.2" /><circle cx="102" cy="39" r="1.2" />
+            <circle cx="38" cy="54" r="1.2" /><circle cx="48" cy="52" r="1.2" /><circle cx="58" cy="55" r="1.2" /><circle cx="68" cy="52" r="1.2" /><circle cx="78" cy="55" r="1.2" /><circle cx="88" cy="52" r="1.2" /><circle cx="98" cy="54" r="1.2" /><circle cx="108" cy="52" r="1.2" />
+            <circle cx="43" cy="64" r="1.2" /><circle cx="55" cy="65" r="1.2" /><circle cx="67" cy="64" r="1.2" /><circle cx="79" cy="65" r="1.2" /><circle cx="91" cy="64" r="1.2" /><circle cx="103" cy="65" r="1.2" />
+          </g>`;
+      } else if (fin.swatchPattern === 'croc') {
+        patternOverlay = `
+          <g stroke="${fin.grainColor}" stroke-width="1.3" fill="none" opacity="0.65">
+            <rect x="33" y="23" width="14" height="9" rx="2" />
+            <rect x="49" y="23" width="15" height="9" rx="2" />
+            <rect x="66" y="23" width="15" height="9" rx="2" />
+            <rect x="83" y="23" width="15" height="9" rx="2" />
+            <rect x="100" y="23" width="14" height="9" rx="2" />
+            <rect x="36" y="34" width="15" height="10" rx="2" />
+            <rect x="53" y="34" width="16" height="10" rx="2" />
+            <rect x="71" y="34" width="16" height="10" rx="2" />
+            <rect x="89" y="34" width="16" height="10" rx="2" />
+            <rect x="33" y="46" width="14" height="10" rx="2" />
+            <rect x="49" y="46" width="15" height="10" rx="2" />
+            <rect x="66" y="46" width="15" height="10" rx="2" />
+            <rect x="83" y="46" width="15" height="10" rx="2" />
+            <rect x="100" y="46" width="14" height="10" rx="2" />
+            <rect x="36" y="58" width="15" height="9" rx="2" />
+            <rect x="53" y="58" width="16" height="9" rx="2" />
+            <rect x="71" y="58" width="16" height="9" rx="2" />
+            <rect x="89" y="58" width="16" height="9" rx="2" />
+          </g>`;
+      }
+
+      const zipperYs = zippers === 1 ? [45] : zippers === 2 ? [36, 54] : [31, 45, 59];
+      const zippersSVG = zipperYs.map((y, idx) => `
+        <g>
+          <line x1="36" y1="${y}" x2="112" y2="${y}" stroke="#111111" stroke-width="3.2" stroke-linecap="round" />
+          <line x1="36" y1="${y}" x2="112" y2="${y}" stroke="${fin.zipperMetal}" stroke-width="1.3" stroke-dasharray="2.5 2.5" />
+          <line x1="35" y1="${y - 3.5}" x2="113" y2="${y - 3.5}" stroke="${fin.stitchColor}" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.85" />
+          <line x1="35" y1="${y + 3.5}" x2="113" y2="${y + 3.5}" stroke="${fin.stitchColor}" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.85" />
+          <rect x="${42 + idx * 18}" y="${y - 2.4}" width="6" height="4.8" rx="1" fill="${fin.zipperMetal}" stroke="#1F2937" stroke-width="0.7" />
+          <path d="M${48 + idx * 18} ${y} L${56 + idx * 18} ${y + 3.5} L${54 + idx * 18} ${y + 6.5} L${47 + idx * 18} ${y + 2} Z" fill="${fin.zipperMetal}" stroke="#1F2937" stroke-width="0.7" />
+        </g>
+      `).join('');
+
+      return `
+        <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" role="img" aria-label="Maletera Navajera ${fin.label}">
+          <path d="M122 36 H134 C138 36, 140 39, 140 45 C140 51, 138 54, 134 54 H122" stroke="${fin.borderCol}" stroke-width="4" fill="${fin.bodyFill}" />
+          <rect x="24" y="18" width="98" height="54" rx="13" fill="${fin.bodyFill}" stroke="${fin.borderCol}" stroke-width="3.5" />
+          <rect x="28" y="21.5" width="90" height="47" rx="10" stroke="${fin.stitchColor}" stroke-width="0.9" stroke-dasharray="2.5 2" opacity="0.75" />
+          ${patternOverlay}
+          ${zippersSVG}
+        </svg>
+      `;
+    }
+
+    // Ilustraciones SVG 100% autocontenidas para los 11 productos (nunca fallan ni salen rotas)
+    function getProductSVG(product) {
+      if (product.svgType === 'maletera') {
+        const currentVariant = product.variants.find(v => v.id === selectedVariants[product.id]) || product.variants[0];
+        const currentFinish = selectedFinishes[product.id] || 'azul-liso';
+        return getMaleteraSVG(currentVariant.zippers || 1, currentFinish);
+      }
+
+      if (product.svgType === 'huilila') {
+        const currentVariant = product.variants.find(v => v.id === selectedVariants[product.id]) || product.variants[0];
+        const cols = currentVariant.cols || 4;
+        const visiblePanels = cols === 4 ? 4 : cols === 6 ? 5 : 6;
+        const panelW = Math.floor(104 / visiblePanels);
+        const startX = Math.floor((156 - panelW * visiblePanels) / 2);
+
+        const panelsSVG = Array.from({ length: visiblePanels })
+          .map((_, idx) => {
+            const x = startX + idx * panelW;
+            const isAngled = idx % 2 === 1;
+            const fillCol = isAngled ? '#B3621E' : '#C87328';
+            const cx = x + panelW / 2;
+            return `
+              <g>
+                <rect x="${x}" y="18" width="${panelW}" height="64" rx="1.5" fill="${fillCol}" stroke="#6E380E" stroke-width="1.3" />
+                <line x1="${x + 2.5}" y1="22" x2="${x + 2.5}" y2="78" stroke="#DF9348" stroke-width="0.7" opacity="0.45" />
+                <circle cx="${cx}" cy="26" r="2.2" fill="#2B180A" stroke="#E5A25C" stroke-width="0.5" />
+                <circle cx="${cx}" cy="34" r="2.2" fill="#2B180A" stroke="#E5A25C" stroke-width="0.5" />
+                <circle cx="${cx}" cy="42" r="2.2" fill="#2B180A" stroke="#E5A25C" stroke-width="0.5" />
+                <circle cx="${cx}" cy="56" r="2.2" fill="#2B180A" stroke="#E5A25C" stroke-width="0.5" />
+                <circle cx="${cx}" cy="64" r="2.2" fill="#2B180A" stroke="#E5A25C" stroke-width="0.5" />
+                <circle cx="${cx}" cy="72" r="2.2" fill="#2B180A" stroke="#E5A25C" stroke-width="0.5" />
+              </g>
+            `;
+          })
+          .join('');
+
+        return `
+          <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" role="img" aria-label="Huilila de madera barnizada">
+            <path d="M62 18 V11 H94 V18" stroke="#1F242B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            ${panelsSVG}
+            <rect x="${startX - 2}" y="82" width="${panelW * visiblePanels + 4}" height="3" rx="1.5" fill="#5A2D0C" />
+          </svg>
+        `;
+      }
+
+      if (product.svgType === 'ganchos') {
+        const currentVarId = selectedVariants[product.id] || product.variants[0].id;
+        if (currentVarId === 'gancho-pata') {
+          return `
+            <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" role="img" aria-label="Gancho de pata">
+              <path d="M56 12 L74 44" stroke="#E3B36B" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M74 44 L62 56 M74 44 L76 60 M74 44 L88 54" stroke="#D49F52" stroke-width="3" stroke-linecap="round" />
+              <rect x="61" y="27" width="11" height="5" rx="1.5" transform="rotate(-28 61 27)" fill="#1E7E48" stroke="#0F4C29" stroke-width="0.8" />
+              <path d="M60 36 C54 38, 55 46, 63 45 L79 39 C85 37, 87 43, 81 47 L67 54" stroke="#C93434" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="67" y1="54" x2="42" y2="84" stroke="#9CA3AF" stroke-width="3.4" stroke-linecap="round" />
+              <line x1="67" y1="54" x2="42" y2="84" stroke="#E5E7EB" stroke-width="1" stroke-linecap="round" />
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" role="img" aria-label="Gancho de calza Creaciones AMA">
+            <rect x="14" y="28" width="76" height="28" rx="4" fill="#C9B295" stroke="#4A3F35" stroke-width="1.6" />
+            <rect x="17" y="31" width="70" height="22" rx="2.5" stroke="#2D2926" stroke-width="1" stroke-dasharray="2.5 2" />
+            <circle cx="28" cy="42" r="7.5" stroke="#7A5F43" stroke-width="1.1" fill="#D5C0A5" />
+            <path d="M26 39 C29 38, 31 41, 30 45 L26 45 Z" fill="#7A5F43" />
+            <text x="61" y="40.5" text-anchor="middle" font-size="6.2" font-weight="800" fill="#6E5338" font-family="Cinzel, serif">CREACIONES</text>
+            <text x="61" y="48.5" text-anchor="middle" font-size="6.8" font-weight="800" fill="#6E5338" font-family="Cinzel, serif">AMA</text>
+            <path d="M90 38 H134 C141 38, 143 46, 136 49 L123 50 C119 50, 117 47, 119 45" stroke="#9CA3AF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M90 48 H128 C134 48, 136 55, 130 58 L119 59" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      const icons = {
+        hilo: `
+          <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" role="img" aria-label="Hilo 250 Yardas">
+            <ellipse cx="78" cy="18" rx="22" ry="5" fill="#F3F4F6" stroke="#1C1C1C" stroke-width="1.6" />
+            <rect x="57" y="18" width="42" height="54" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.6" />
+            <rect x="58" y="27" width="40" height="34" fill="#FAF8F5" stroke="#D1D5DB" stroke-width="0.8" />
+            <rect x="61" y="29" width="16" height="14" fill="#1E3A8A" />
+            <circle cx="65" cy="33" r="0.9" fill="#FFFFFF" /><circle cx="69" cy="33" r="0.9" fill="#FFFFFF" /><circle cx="73" cy="33" r="0.9" fill="#FFFFFF" />
+            <circle cx="67" cy="36" r="0.9" fill="#FFFFFF" /><circle cx="71" cy="36" r="0.9" fill="#FFFFFF" />
+            <circle cx="65" cy="39" r="0.9" fill="#FFFFFF" /><circle cx="69" cy="39" r="0.9" fill="#FFFFFF" /><circle cx="73" cy="39" r="0.9" fill="#FFFFFF" />
+            <line x1="78" y1="31" x2="95" y2="31" stroke="#DC2626" stroke-width="2" />
+            <line x1="78" y1="35" x2="95" y2="35" stroke="#DC2626" stroke-width="2" />
+            <line x1="78" y1="39" x2="95" y2="39" stroke="#DC2626" stroke-width="2" />
+            <line x1="61" y1="45" x2="95" y2="45" stroke="#DC2626" stroke-width="2" />
+            <line x1="61" y1="49" x2="95" y2="49" stroke="#DC2626" stroke-width="2" />
+            <text x="78" y="57" text-anchor="middle" font-size="6.2" font-weight="700" fill="#1C1C1C" font-family="Inter, sans-serif">250 YARDS</text>
+            <path d="M56 72 C56 76, 100 76, 100 72" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round" />
+          </svg>`,
+        red: `
+          <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" stroke="#C9A255" stroke-width="2" role="img" aria-label="Redes gallísticas">
+            <rect x="30" y="18" width="96" height="56" rx="8" fill="#FCFBF8" stroke="#1C1C1C" stroke-width="2.2" />
+            <path d="M36 24 L120 68 M36 42 L94 72 M62 20 L120 50 M120 24 L36 68 M94 20 L36 50 M120 42 L62 72" stroke="#C9A255" stroke-width="1.5" />
+          </svg>`,
+        cajaTransportadora: `
+          <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" role="img" aria-label="Caja transportadora">
+            <path d="M34 32 L46 20 H110 L122 32 V72 H34 V32 Z" fill="#FCFBF8" stroke="#1C1C1C" stroke-width="2.2" />
+            <line x1="34" y1="32" x2="122" y2="32" stroke="#C9A255" stroke-width="2.2" />
+            <circle cx="52" cy="46" r="3" fill="#C9A255" /><circle cx="66" cy="46" r="3" fill="#C9A255" /><circle cx="90" cy="46" r="3" fill="#C9A255" /><circle cx="104" cy="46" r="3" fill="#C9A255" />
+            <circle cx="52" cy="58" r="3" fill="#C9A255" /><circle cx="66" cy="58" r="3" fill="#C9A255" /><circle cx="90" cy="58" r="3" fill="#C9A255" /><circle cx="104" cy="58" r="3" fill="#C9A255" />
+          </svg>`,
+        cajaDescanso: `
+          <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" role="img" aria-label="Caja de descanso">
+            <rect x="24" y="24" width="108" height="48" rx="6" fill="#FCFBF8" stroke="#1C1C1C" stroke-width="2.2" />
+            <line x1="24" y1="36" x2="132" y2="36" stroke="#C9A255" stroke-width="2.2" />
+            <rect x="42" y="45" width="18" height="14" rx="3" stroke="#C9A255" stroke-width="1.8" />
+            <rect x="69" y="45" width="18" height="14" rx="3" stroke="#C9A255" stroke-width="1.8" />
+            <rect x="96" y="45" width="18" height="14" rx="3" stroke="#C9A255" stroke-width="1.8" />
+          </svg>`,
+        tapete: `
+          <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" stroke="#C9A255" stroke-width="2.2" role="img" aria-label="Tapete artesanal">
+            <rect x="28" y="20" width="100" height="52" rx="6" fill="#FCFBF8" />
+            <rect x="36" y="27" width="84" height="38" rx="3" stroke="#1C1C1C" stroke-width="1.6" stroke-dasharray="4 3" />
+            <polygon points="78,32 94,46 78,60 62,46" fill="#C9A255" fill-opacity="0.25" />
+            <path d="M20 26 H28 M20 39 H28 M20 53 H28 M20 66 H28 M128 26 H136 M128 39 H136 M128 53 H136 M128 66 H136" stroke-linecap="round" />
+          </svg>`,
+        calza: `
+          <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" role="img" aria-label="Calza de trabajo">
+            <rect x="18" y="50" width="120" height="7" rx="3" fill="#B58454" stroke="#6E4B2A" stroke-width="1.2" />
+            <path d="M56 16 L54 49 M48 52 L54 49 L61 52" stroke="#D9A85B" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M88 16 L90 49 M83 52 L90 49 L97 52" stroke="#D9A85B" stroke-width="3.8" stroke-linecap="round" />
+            <rect x="50" y="37" width="9" height="5" rx="1.5" fill="#23272E" stroke="#111111" stroke-width="0.9" />
+            <rect x="84" y="36" width="12" height="6.5" rx="2" fill="#23272E" stroke="#111111" stroke-width="1" />
+            <path d="M90 42.5 L88 62" stroke="#1F242B" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="88" cy="63" r="2.2" stroke="#9CA3AF" stroke-width="1.3" />
+            <path d="M88 63 C92 61, 95 64, 96 69 L106 86" stroke="#9CA3AF" stroke-width="2.6" stroke-linecap="round" />
+          </svg>`,
+        manga: `
+          <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" role="img" aria-label="Manga descrestadora">
+            <path d="M26 36 C24 27, 32 22, 42 24 L118 35 C125 36, 127 58, 118 66 L40 60 C30 59, 27 46, 26 36 Z" fill="#DC2626" stroke="#991B1B" stroke-width="1.6" />
+            <ellipse cx="117" cy="50.5" rx="7.5" ry="15.5" fill="#261717" stroke="#1F2937" stroke-width="1.6" />
+            <path d="M40 27 L113 38 M39 57 L112 63" stroke="#1F2937" stroke-width="1.1" stroke-dasharray="2.5 2" />
+            <path d="M121 61 L136 69 L133 74 L118 65 Z" fill="#EF4444" stroke="#991B1B" stroke-width="1.1" />
+            <g transform="rotate(14 103 48)">
+              <rect x="86" y="42" width="33" height="11" rx="2" fill="#EBD7B7" stroke="#8C6D46" stroke-width="0.9" />
+              <circle cx="91.5" cy="47.5" r="3.2" fill="#C9A255" stroke="#6E5338" stroke-width="0.7" />
+              <text x="106" y="47" text-anchor="middle" font-size="3.6" font-weight="800" fill="#5C4228" font-family="Cinzel, serif">CREACIONES</text>
+              <text x="106" y="51" text-anchor="middle" font-size="4" font-weight="800" fill="#5C4228" font-family="Cinzel, serif">AMA</text>
+            </g>
+          </svg>`,
+        parche: `
+          <svg viewBox="0 0 156 92" class="w-36 h-22" fill="none" role="img" aria-label="Parche 3.5m por 30m">
+            <circle cx="64" cy="46" r="24" fill="#FCFBF8" stroke="#1C1C1C" stroke-width="2.2" />
+            <circle cx="64" cy="46" r="10" fill="#FFFFFF" stroke="#C9A255" stroke-width="2.2" />
+            <path d="M64 22 H122 V46 H88" fill="#FCFBF8" stroke="#1C1C1C" stroke-width="2" />
+            <line x1="94" y1="30" x2="116" y2="30" stroke="#C9A255" stroke-width="1.8" stroke-dasharray="3 2" />
+            <line x1="94" y1="38" x2="116" y2="38" stroke="#C9A255" stroke-width="1.8" stroke-dasharray="3 2" />
+          </svg>`
+      };
+      return icons[product.svgType] || icons.tapete;
+    }
+
+    // Construir tarjeta de producto (reutilizable en Destacados y Catálogo General)
+    function buildProductCardHTML(product, prefix = 'cat') {
+      const qty = cardQuantities[product.id] || 1;
+      const activeVarId = selectedVariants[product.id] || product.variants[0].id;
+      const activeVar = product.variants.find(v => v.id === activeVarId) || product.variants[0];
+      const hasMultipleVariants = product.variants.length > 1;
+      const hasFinishes = Array.isArray(product.finishes) && product.finishes.length > 0;
+      const activeFinishId = hasFinishes ? (selectedFinishes[product.id] || product.finishes[0].id) : null;
+      const activeFinish = hasFinishes ? product.finishes.find(f => f.id === activeFinishId) : null;
+      const isFeaturedCard = prefix === 'feat';
+
+      return `
+        <article class="bg-white rounded-3xl card-gold-border transition-all flex flex-col overflow-hidden group">
+          <!-- Visual del producto 100% autocontenido -->
+          <div class="relative bg-ama-ivory border-b border-ama-gold/20 p-5 flex flex-col items-center justify-center min-h-[164px]">
+            <div class="w-full flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-full ${isFeaturedCard ? 'gold-btn text-ama-charcoal' : 'bg-ama-charcoal text-white'} text-[10px] font-bold uppercase tracking-wider">
+                ${isFeaturedCard ? (product.featuredTag || 'Recomendado') : product.category}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-ama-goldLight/45 text-ama-goldDark text-[10px] font-bold">
+                ${product.badge}
+              </span>
+            </div>
+
+            <div class="transform group-hover:scale-105 transition-transform duration-300 my-1 flex items-center justify-center">
+              ${getProductSVG(product)}
+            </div>
+
+            ${
+              activeFinish
+                ? `<span class="mt-1 text-[11px] font-semibold text-ama-slate bg-white/90 px-2.5 py-0.5 rounded-full border border-ama-gold/25">
+                    Acabado: <strong class="text-ama-charcoal">${activeFinish.shortLabel}</strong>
+                  </span>`
+                : ''
+            }
+          </div>
+
+          <!-- Cuerpo de la tarjeta -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-ama-charcoal leading-snug">
+                  ${product.name}
+                </h3>
+                <p class="text-xs sm:text-sm text-ama-slate mt-1.5 leading-relaxed">
+                  ${product.description}
+                </p>
+              </div>
+
+              <!-- Selector de opción / medida / cierres -->
+              ${
+                hasMultipleVariants
+                  ? `<div class="space-y-1.5">
+                      <span class="block text-[11px] font-bold uppercase tracking-wider text-ama-muted">
+                        Selecciona opción:
+                      </span>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${product.variants
+                          .map(v => {
+                            const isSel = v.id === activeVar.id;
+                            return `
+                              <button
+                                type="button"
+                                onclick="selectProductVariant('${product.id}', '${v.id}')"
+                                class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+                                  isSel
+                                    ? 'bg-ama-charcoal text-white border-ama-charcoal shadow-2xs'
+                                    : 'bg-ama-ivory text-ama-charcoal border-ama-gold/35 hover:border-ama-goldDark'
+                                }"
+                              >
+                                ${v.label} · ${formatMXN(v.price)}
+                              </button>
+                            `;
+                          })
+                          .join('')}
+                      </div>
+                    </div>`
+                  : `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ama-soft border border-ama-gold/25 text-xs font-semibold text-ama-charcoal">
+                      <i class="fa-solid fa-tag text-ama-goldDark text-[10px]"></i>
+                      <span>Presentación: ${activeVar.label}</span>
+                    </div>`
+              }
+
+              <!-- Muestrario de acabados para Maletera Navajera -->
+              ${
+                hasFinishes
+                  ? `<div class="space-y-1.5 pt-1">
+                      <span class="block text-[11px] font-bold uppercase tracking-wider text-ama-muted">
+                        Acabado / Textura:
+                      </span>
+                      <div class="grid grid-cols-2 gap-1.5">
+                        ${product.finishes
+                          .map(fin => {
+                            const isFinSel = fin.id === activeFinishId;
+                            return `
+                              <button
+                                type="button"
+                                onclick="selectProductFinish('${product.id}', '${fin.id}')"
+                                class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border text-left transition-all ${
+                                  isFinSel
+                                    ? 'bg-ama-soft border-ama-goldDark text-ama-charcoal ring-1 ring-ama-goldDark'
+                                    : 'bg-white border-ama-gold/25 text-ama-slate hover:border-ama-gold'
+                                }"
+                              >
+                                <span
+                                  class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/30"
+                                  style="background-color: ${fin.swatchBg};"
+                                ></span>
+                                <span class="truncate">${fin.shortLabel}</span>
+                              </button>
+                            `;
+                          })
+                          .join('')}
+                      </div>
+                    </div>`
+                  : ''
+              }
+            </div>
+
+            <div class="space-y-3 pt-3 border-t border-ama-gold/20">
+              <!-- Precio dinámico -->
+              <div class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="text-xs text-ama-muted block">${activeVar.label}:</span>
+                  <span class="font-display text-2xl font-bold text-ama-charcoal">${formatMXN(activeVar.price)}</span>
+                  <span class="text-xs text-ama-slate">MXN / ${activeVar.unit}</span>
+                </div>
+              </div>
+
+              <!-- Cantidad + Agregar al pedido -->
+              <div class="flex items-center gap-2">
+                <div class="inline-flex items-center rounded-xl bg-ama-ivory border border-ama-gold/35 p-1">
+                  <button
+                    type="button"
+                    onclick="updateCardQty('${product.id}', -1)"
+                    class="w-8 h-8 rounded-lg hover:bg-white text-ama-charcoal font-bold flex items-center justify-center"
+                    aria-label="Disminuir cantidad"
+                  >
+                    &minus;
+                  </button>
+                  <span data-qty-id="${product.id}" class="w-8 text-center text-sm font-bold text-ama-charcoal">
+                    ${qty}
+                  </span>
+                  <button
+                    type="button"
+                    onclick="updateCardQty('${product.id}', 1)"
+                    class="w-8 h-8 rounded-lg hover:bg-white text-ama-charcoal font-bold flex items-center justify-center"
+                    aria-label="Aumentar cantidad"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="addToCart('${product.id}')"
+                  class="flex-1 py-2.5 px-3.5 rounded-xl gold-btn text-ama-charcoal font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs transition-all active:scale-[0.98]"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                  <span>Agregar</span>
+                </button>
+              </div>
+
+              <!-- Botones directos a las dos líneas de WhatsApp -->
+              <div class="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onclick="orderSingleWhatsApp('${product.id}', 1)"
+                  class="py-2 px-2 rounded-xl bg-ama-soft hover:bg-ama-charcoal hover:text-white text-ama-charcoal border border-ama-gold/25 font-semibold text-[11px] flex items-center justify-center gap-1 transition-colors"
+                  title="Enviar directo a WhatsApp 1 (56 1805 6102)"
+                >
+                  <i class="fa-brands fa-whatsapp text-[#1DA851]"></i>
+                  <span>WA 1 · 6102</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="orderSingleWhatsApp('${product.id}', 2)"
+                  class="py-2 px-2 rounded-xl bg-ama-soft hover:bg-ama-charcoal hover:text-white text-ama-charcoal border border-ama-gold/25 font-semibold text-[11px] flex items-center justify-center gap-1 transition-colors"
+                  title="Enviar directo a WhatsApp 2 (55 8355 5487)"
+                >
+                  <i class="fa-brands fa-whatsapp text-[#1DA851]"></i>
+                  <span>WA 2 · 5487</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeaturedProducts() {
+      const container = document.getElementById('featured-products-grid');
+      if (!container) return;
+      const featured = PRODUCTS.filter(p => p.featured);
+      container.innerHTML = featured.map(product => buildProductCardHTML(product, 'feat')).join('');
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = activeCategory === cat.id;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.id}', '${cat.anchor}')"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all ${
+              active
+                ? 'bg-ama-charcoal text-white shadow-xs'
+                : 'bg-ama-ivory text-ama-slate hover:text-ama-charcoal border border-ama-gold/30 hover:border-ama-gold'
+            }"
+          >
+            <i class="fa-solid ${cat.icon} ${active ? 'text-ama-goldBright' : 'text-ama-goldDark'}"></i>
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId, anchor) {
+      activeCategory = catId;
+      if (anchor) {
+        history.replaceState(null, '', `#${anchor}`);
+      }
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-state');
+      const term = searchQuery.trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'Todos' || p.category === activeCategory;
+        const matchTerm =
+          !term ||
+          p.name.toLowerCase().includes(term) ||
+          p.description.toLowerCase().includes(term) ||
+          p.category.toLowerCase().includes(term);
+        return matchCat && matchTerm;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => buildProductCardHTML(product, 'cat')).join('');
+    }
+
+    function selectProductVariant(productId, variantId) {
+      selectedVariants[productId] = variantId;
+      renderFeaturedProducts();
+      renderProducts();
+    }
+
+    function selectProductFinish(productId, finishId) {
+      selectedFinishes[productId] = finishId;
+      renderFeaturedProducts();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'Todos';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      history.replaceState(null, '', '#cat-todos');
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function updateCardQty(productId, delta) {
+      const current = cardQuantities[productId] || 1;
+      const next = Math.max(1, Math.min(99, current + delta));
+      cardQuantities[productId] = next;
+      document.querySelectorAll(`[data-qty-id="${productId}"]`).forEach(el => {
+        el.textContent = next;
+      });
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem('creaciones_ama_cart_v3', JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const variantId = selectedVariants[product.id] || product.variants[0].id;
+      const variant = product.variants.find(v => v.id === variantId) || product.variants[0];
+      const finishId = product.finishes ? (selectedFinishes[product.id] || product.finishes[0].id) : null;
+      const finishObj = finishId ? product.finishes.find(f => f.id === finishId) : null;
+
+      const cartKey = `${product.id}__${variant.id}${finishObj ? '__' + finishObj.id : ''}`;
+      const displayLabel = `${product.name} (${variant.label}${finishObj ? ' · ' + finishObj.shortLabel : ''})`;
+
+      const qtyToAdd = cardQuantities[productId] || 1;
+      const existing = cart.find(item => item.key === cartKey);
+
+      if (existing) {
+        existing.qty += qtyToAdd;
+      } else {
+        cart.push({
+          key: cartKey,
+          id: product.id,
+          name: displayLabel,
+          price: variant.price,
+          unit: variant.unit,
+          qty: qtyToAdd
+        });
+      }
+
+      cardQuantities[productId] = 1;
+      document.querySelectorAll(`[data-qty-id="${productId}"]`).forEach(el => {
+        el.textContent = 1;
+      });
+
+      saveCart();
+      renderCart();
+      showToast(`Agregado: ${qtyToAdd} × ${displayLabel}`);
+    }
+
+    function updateCartItemQty(cartKey, delta) {
+      const idx = cart.findIndex(i => i.key === cartKey);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeCartItem(cartKey) {
+      cart = cart.filter(i => i.key !== cartKey);
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      if (cart.length === 0) return;
+      cart = [];
+      saveCart();
+      renderCart();
+      showToast('Pedido vaciado');
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const badge = document.getElementById('cart-badge');
+      const subtitle = document.getElementById('cart-subtitle');
+      const totalEl = document.getElementById('cart-total');
+      const sectionCta = document.getElementById('section-cart-cta');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalItems;
+      subtitle.textContent = `${totalItems} ${totalItems === 1 ? 'artículo en tu pedido' : 'artículos en tu pedido'}`;
+      totalEl.textContent = `${formatMXN(totalAmount)} MXN`;
+      if (sectionCta) {
+        sectionCta.textContent = `Abrir Mi Pedido (${totalItems})`;
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-10 px-4">
+            <div class="w-16 h-16 rounded-full bg-ama-ivory border border-ama-gold/40 text-ama-goldDark flex items-center justify-center text-2xl mb-3">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <p class="font-display text-base font-bold text-ama-charcoal">Tu pedido está vacío</p>
+            <p class="text-xs text-ama-slate mt-1 max-w-xs">
+              Agrega maleteras, redes, huililas, cajas, tapetes o herrajes desde los más vendidos o el catálogo.
+            </p>
+            <button
+              type="button"
+              onclick="toggleCart(false)"
+              class="mt-5 px-5 py-2.5 rounded-xl gold-btn text-ama-charcoal text-xs font-bold"
+            >
+              Explorar Catálogo
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="bg-ama-ivory rounded-2xl p-3.5 border border-ama-gold/25 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <h4 class="text-sm font-bold text-ama-charcoal leading-snug">${item.name}</h4>
+            <p class="text-xs text-ama-slate mt-0.5">
+              ${formatMXN(item.price)} c/u &bull; Subtotal: <strong class="text-ama-charcoal">${formatMXN(item.price * item.qty)}</strong>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div class="inline-flex items-center rounded-xl bg-white border border-ama-gold/30 p-0.5">
+              <button
+                type="button"
+                onclick="updateCartItemQty('${item.key}', -1)"
+                class="w-7 h-7 rounded-lg hover:bg-ama-soft text-ama-charcoal font-bold text-sm flex items-center justify-center"
+                aria-label="Restar"
+              >
+                &minus;
+              </button>
+              <span class="w-7 text-center text-xs font-bold text-ama-charcoal">${item.qty}</span>
+              <button
+                type="button"
+                onclick="updateCartItemQty('${item.key}', 1)"
+                class="w-7 h-7 rounded-lg hover:bg-ama-soft text-ama-charcoal font-bold text-sm flex items-center justify-center"
+                aria-label="Sumar"
+              >
+                +
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="removeCartItem('${item.key}')"
+              class="w-8 h-8 rounded-xl text-ama-muted hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition-colors"
+              aria-label="Eliminar artículo"
+            >
+              <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+
+      if (open) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+        }, 250);
+        document.body.style.overflow = '';
+      }
+    }
+
+    function buildOrderSummaryText() {
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const mode = document.getElementById('delivery-mode').value;
+      const notes = document.getElementById('customer-notes').value.trim();
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const lines = [
+        `*${CONFIG.brandName} — ${CONFIG.slogan}*`,
+        ``,
+        `*Cliente:* ${name || 'No especificado'}`,
+      ];
+
+      if (phone) lines.push(`*Teléfono:* ${phone}`);
+      lines.push(`*Modalidad:* ${mode}`);
+      if (notes) lines.push(`*Notas:* ${notes}`);
+
+      lines.push(``, `*Artículos solicitados:*`);
+      cart.forEach(item => {
+        lines.push(`• ${item.qty} × ${item.name} — ${formatMXN(item.price * item.qty)}`);
+      });
+
+      lines.push(
+        ``,
+        `*Total Estimado:* ${formatMXN(totalAmount)} MXN`,
+        ``,
+        `${CONFIG.seal}`
+      );
+
+      return lines.join('\n');
+    }
+
+    function getWhatsAppDigits(line = 1) {
+      const raw = line === 2 ? CONFIG.whatsappNumber2 : CONFIG.whatsappNumber1;
+      const fallback = line === 2 ? DEFAULT_CONFIG.whatsappNumber2 : DEFAULT_CONFIG.whatsappNumber1;
+      const digits = (raw || '').replace(/\D/g, '');
+      return digits || fallback;
+    }
+
+    function sendOrderWhatsApp(line = 1) {
+      if (cart.length === 0) {
+        showToast('Agrega al menos un producto antes de enviar', 'error');
+        return;
+      }
+
+      const name = document.getElementById('customer-name').value.trim();
+      if (!name) {
+        showToast('Por favor escribe tu nombre para el pedido', 'error');
+        document.getElementById('customer-name').focus();
+        return;
+      }
+
+      const cleanPhone = getWhatsAppDigits(line);
+      const message = buildOrderSummaryText();
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyOrderSummary() {
+      if (cart.length === 0) {
+        showToast('Tu pedido está vacío', 'error');
+        return;
+      }
+      copyTextToClipboard(buildOrderSummaryText(), 'Resumen del pedido copiado al portapapeles');
+    }
+
+    function orderSingleWhatsApp(productId, line = 1) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const variantId = selectedVariants[product.id] || product.variants[0].id;
+      const variant = product.variants.find(v => v.id === variantId) || product.variants[0];
+      const finishId = product.finishes ? (selectedFinishes[product.id] || product.finishes[0].id) : null;
+      const finishObj = finishId ? product.finishes.find(f => f.id === finishId) : null;
+      const fullName = `${product.name} (${variant.label}${finishObj ? ' · ' + finishObj.label : ''})`;
+
+      const qty = cardQuantities[productId] || 1;
+      const subtotal = variant.price * qty;
+      const cleanPhone = getWhatsAppDigits(line);
+
+      const msg = [
+        `*${CONFIG.brandName} — ${CONFIG.slogan}*`,
+        ``,
+        `Hola, me interesa pedir:`,
+        `• ${qty} × *${fullName}* (${formatMXN(subtotal)} MXN)`,
+        ``,
+        `¿Me confirmas disponibilidad y entrega?`,
+        `${CONFIG.seal}`
+      ].join('\n');
+
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openDirectWhatsApp(line = 1) {
+      const cleanPhone = getWhatsAppDigits(line);
+      const msg = `Hola *${CONFIG.brandName} — ${CONFIG.slogan}*, me interesa información sobre su catálogo de productos.`;
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('No se pudo copiar el enlace', 'error');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function copyCategoryLink() {
+      const cat = CATEGORIES.find(c => c.id === activeCategory) || CATEGORIES[0];
+      const baseUrl = window.location.href.split('#')[0];
+      copyTextToClipboard(`${baseUrl}#${cat.anchor}`, `Enlace de "${cat.label}" copiado`);
+    }
+
+    function copyCatalogShareLink() {
+      const baseUrl = window.location.href.split('#')[0];
+      copyTextToClipboard(`${baseUrl}#catalogo`, 'Enlace del catálogo copiado para compartir');
+    }
+
+    function applySocialLinksUI() {
+      const waLabel = document.getElementById('display-wa-number');
+      const disp1 = formatPhoneDisplay(CONFIG.whatsappNumber1);
+      const disp2 = formatPhoneDisplay(CONFIG.whatsappNumber2);
+
+      if (waLabel) {
+        waLabel.innerHTML = `Línea 1: <strong>${disp1}</strong><br />Línea 2: <strong>${disp2}</strong>`;
+      }
+
+      const btnWa1 = document.getElementById('btn-wa-1-label');
+      const btnWa2 = document.getElementById('btn-wa-2-label');
+      if (btnWa1) btnWa1.textContent = `WhatsApp 1 (${disp1})`;
+      if (btnWa2) btnWa2.textContent = `WhatsApp 2 (${disp2})`;
+
+      const fbLink = document.getElementById('link-facebook');
+      const igLink = document.getElementById('link-instagram');
+      const ttLink = document.getElementById('link-tiktok');
+
+      if (fbLink) fbLink.href = CONFIG.facebookUrl || '#contacto';
+      if (igLink) igLink.href = CONFIG.instagramUrl || 'https://www.instagram.com/creacionesama05/';
+      if (ttLink) ttLink.href = CONFIG.tiktokUrl || '#contacto';
+    }
+
+    function toggleQrModal(open) {
+      const modal = document.getElementById('qr-modal');
+      if (!modal) return;
+      if (open) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function handleSocialClick(event, network) {
+      const map = {
+        facebook: CONFIG.facebookUrl,
+        instagram: CONFIG.instagramUrl,
+        tiktok: CONFIG.tiktokUrl
+      };
+      if (!map[network]) {
+        event.preventDefault();
+        toggleConfigModal(true);
+        showToast(`Agrega tu enlace de ${network.charAt(0).toUpperCase() + network.slice(1)} aquí`);
+      }
+    }
+
+    function toggleConfigModal(open) {
+      const modal = document.getElementById('config-modal');
+      if (open) {
+        document.getElementById('cfg-whatsapp-1').value = CONFIG.whatsappNumber1 || '';
+        document.getElementById('cfg-whatsapp-2').value = CONFIG.whatsappNumber2 || '';
+        document.getElementById('cfg-facebook').value = CONFIG.facebookUrl || '';
+        document.getElementById('cfg-instagram').value = CONFIG.instagramUrl || '';
+        document.getElementById('cfg-tiktok').value = CONFIG.tiktokUrl || '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function saveConfigForm(event) {
+      event.preventDefault();
+      const rawWa1 = document.getElementById('cfg-whatsapp-1').value.replace(/\D/g, '');
+      const rawWa2 = document.getElementById('cfg-whatsapp-2').value.replace(/\D/g, '');
+      CONFIG.whatsappNumber1 = rawWa1 || DEFAULT_CONFIG.whatsappNumber1;
+      CONFIG.whatsappNumber2 = rawWa2 || DEFAULT_CONFIG.whatsappNumber2;
+      CONFIG.facebookUrl = document.getElementById('cfg-facebook').value.trim();
+      CONFIG.instagramUrl = document.getElementById('cfg-instagram').value.trim();
+      CONFIG.tiktokUrl = document.getElementById('cfg-tiktok').value.trim();
+
+      try {
+        localStorage.setItem('creaciones_ama_config_v3', JSON.stringify(CONFIG));
+      } catch (e) {}
+
+      applySocialLinksUI();
+      toggleConfigModal(false);
+      showToast('Enlaces y números de WhatsApp guardados');
+    }
+
+    function syncCategoryFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      const found = CATEGORIES.find(c => c.anchor === hash);
+      if (found) {
+        activeCategory = found.id;
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const isError = type === 'error';
+
+      toast.className = `px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0 border ${
+        isError
+          ? 'bg-red-700 text-white border-red-800'
+          : 'bg-ama-charcoal text-white border-ama-gold/50'
+      }`;
+
+      toast.innerHTML = `
+        <i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check text-ama-goldBright'}"></i>
+        <span>${message}</span>
+      `;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    window.addEventListener('hashchange', () => {
+      syncCategoryFromHash();
+      renderCategoryTabs();
+      renderProducts();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncCategoryFromHash();
+      renderFeaturedProducts();
+      renderCategoryTabs();
+      renderProducts();
+      renderCart();
+      applySocialLinksUI();
+    });
+  </script>
+</body>
+</html>
